@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Zolty — développeur Lua, C#, Python et Swift. Addons Garry's Mod, outils open source, app iPhone de nutrition par IA et orchestration d'agents.">
+<meta name="theme-color" content="#0D0F12">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://70lty.github.io/">
+<meta property="og:image" content="https://70lty.github.io/media/rue.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://70lty.github.io/">
+<meta property="og:title" content="Zolty — Portfolio">
+<meta property="og:description" content="Addons Garry's Mod, outils open source, app iPhone de nutrition par IA et orchestration d'agents.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230D0F12'/%3E%3Cpath d='M8 8h16L8 24h16' fill='none' stroke='%23FCEE0A' stroke-width='4'/%3E%3C/svg%3E">
+<title>Zolty — Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Feuille technique sombre, pensée pour être lue : texte courant en Inter, étiquettes plus grandes, contrastes AA. */
+:root {
+  --f-display: "Chakra Petch", "Segoe UI", sans-serif;
+  --f-body: Inter, "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, monospace;
+  --chamfer: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  --radius: 0px;
+}
+:root {
+  color-scheme: dark;
+  --bg: #0B0D12; --card: oklch(0.215 0.01 260); --deep: #0A0C0F;
+  --line: oklch(0.34 0.012 260); --fg: oklch(0.96 0.004 260); --fg2: oklch(0.86 0.008 260); --mute: oklch(0.73 0.012 260);
+  --acc: #FCEE0A; --acc2: oklch(0.8 0.13 210); --acc3: oklch(0.8 0.17 150);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { scroll-behavior: smooth; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 17px/1.65 var(--f-body);
+  padding: 0 max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px));
+  transition: background .35s, color .35s;
+}
+
+.wrap { max-width: 1160px; margin: 0 auto; display: grid; gap: 104px; }
+.mono { font-family: var(--f-mono); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--mute); }
+.acc { color: var(--acc); }
+h1, h2, h3 { font-family: var(--f-display); text-transform: uppercase; line-height: .95; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(30px, 4.6vw, 52px); font-weight: 700; letter-spacing: -.02em; }
+h3 { font-size: 18px; font-weight: 700; }
+p { margin: 0; max-width: 62ch; }
+a { color: inherit; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.tape { height: 10px; background: repeating-linear-gradient(-45deg, var(--acc) 0 6px, transparent 6px 12px); }
+.reg { position: relative; }
+.reg::before, .reg::after { content: "+"; position: absolute; top: -7px; font: 400 14px/1 var(--f-mono); color: var(--mute); }
+.reg::before { left: -5px; } .reg::after { right: -5px; }
+
+/* ---------- Navigation ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; padding-block: 12px;
+}
+.brand { font: 700 15px var(--f-display); text-transform: uppercase; text-decoration: none; letter-spacing: .02em; }
+.brand span { color: var(--acc); }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+.links a { font: 600 13px var(--f-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--mute); text-decoration: none; padding-block: 4px; }
+.links a:hover, .links a[aria-current="true"] { color: var(--acc); }
+.links a.cta { color: var(--bg); background: var(--fg); padding: 4px 10px; }
+.links a.cta:hover { background: var(--acc); }
+
+.kbd { font: 600 12px var(--f-mono); color: var(--mute); border: 1px solid var(--line); padding: 3px 6px; background: transparent; cursor: pointer; letter-spacing: .06em; }
+.kbd:hover { color: var(--acc); border-color: var(--acc); }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 28px 44px; padding-top: 56px; }
+.hero::before {
+  content: ""; position: absolute; right: 0; top: 24px; width: 46%; height: 72%; z-index: -1;
+  background: radial-gradient(circle, var(--line) 1.2px, transparent 1.6px) 0 0 / 10px 10px;
+  mask-image: linear-gradient(to left, #000, transparent); -webkit-mask-image: linear-gradient(to left, #000, transparent);
+}
+.hero-main { display: grid; gap: 26px; min-width: 0; }
+.hero h1 { font-size: clamp(64px, 14vw, 176px); font-weight: 700; letter-spacing: -.035em; line-height: .82; white-space: nowrap; }
+.hero h1 .o { color: transparent; -webkit-text-stroke: 1.5px var(--fg); }
+@keyframes blink { 50% { opacity: 0; } }
+.lead { font-size: clamp(19px, 2.1vw, 23px); line-height: 1.5; max-width: 38ch; color: var(--fg2); }
+.lead b { color: var(--acc); font-weight: 600; }
+.rail { display: grid; gap: 16px; align-content: start; border-left: 1px solid var(--line); padding-left: 16px; }
+.rail div { display: grid; gap: 2px; }
+.rail .v { font: 600 14.5px/1.4 var(--f-body); }
+.dot { display: inline-block; width: 7px; height: 7px; background: var(--acc3); margin-right: 6px; vertical-align: 1px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc3) 25%, transparent); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 6px transparent; } }
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+/* Coordonnées du pointeur dans le hero : repère de visée */
+.coords { position: absolute; right: 236px; bottom: -6px; font: 400 11px var(--f-mono); color: var(--mute); letter-spacing: .1em; }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding-top: 36px; }
+  .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 16px; }
+  .coords { display: none; }
+  .hero h1 { white-space: normal; }
+}
+
+.btn {
+  font: 600 13.5px var(--f-mono); letter-spacing: .05em; text-transform: uppercase;
+  border: 1px solid var(--fg); padding: 14px 20px; cursor: pointer; text-decoration: none; border-radius: var(--radius);
+  display: inline-flex; gap: 14px; align-items: center; transition: background .15s, color .15s, border-color .15s;
+}
+.btn .k { opacity: .6; }
+.btn-main { background: var(--fg); color: var(--bg); }
+.btn-main:hover { background: var(--acc); border-color: var(--acc); color: var(--bg); }
+.btn-line { background: transparent; color: var(--fg); }
+.btn-line:hover { border-color: var(--acc); color: var(--acc); }
+
+/* ---------- Sections ---------- */
+.sec { display: grid; gap: 30px; }
+.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; border-top: 1px solid var(--line); padding-top: 18px; }
+.sec-head > div:first-child { display: grid; gap: 10px; }
+.sec-head p { color: var(--fg2); }
+.idx { font: 600 13px var(--f-mono); color: var(--acc); letter-spacing: .04em; }
+
+/* Filtre */
+.filter { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.filter > span { margin-right: 8px; }
+.filter button { font: 600 12.5px var(--f-mono); letter-spacing: .04em; text-transform: uppercase; background: transparent; color: var(--mute); border: 1px solid var(--line); padding: 7px 12px; cursor: pointer; }
+.filter button[aria-pressed="true"] { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+
+/* Cadre à encoche */
+.frame { background: var(--line); padding: 1px; clip-path: var(--chamfer); border-radius: var(--radius); }
+.frame > .in { background: var(--card); height: 100%; clip-path: var(--chamfer); border-radius: var(--radius); }
+
+/* Cartes */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; }
+.cards.small { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.card .in { display: grid; grid-template-rows: auto 1fr; }
+.card { transition: transform .25s; }
+.card:hover { transform: translateY(-3px); }
+.viz { position: relative; background: var(--deep); overflow: hidden; }
+.hud { position: absolute; left: 14px; right: 14px; top: 14px; display: flex; justify-content: space-between; gap: 8px; font: 600 11.5px var(--f-mono); letter-spacing: .05em; color: var(--acc); text-transform: uppercase; }
+.small .viz, .small .cover { height: 220px; }
+.viz.tree { padding: 44px 18px 18px; background: radial-gradient(circle, var(--line) 1px, transparent 1.4px) 0 0 / 12px 12px, var(--deep); overflow-x: auto; }
+.viz.tree pre { margin: 0; font: 400 12px/1.7 var(--f-mono); color: var(--fg); }
+.viz.tree i { font-style: normal; color: var(--acc); }
+.viz.tree em { font-style: normal; color: var(--mute); }
+.cover { position: relative; display: grid; place-items: end start; padding: 16px; background: radial-gradient(circle, var(--line) 1.2px, transparent 1.6px) 0 0 / 10px 10px, var(--deep); }
+.cover .t { font: 700 clamp(22px, 2.6vw, 32px)/.95 var(--f-display); text-transform: uppercase; color: var(--acc); overflow-wrap: anywhere; }
+.card-body { padding: 18px 20px 22px; display: grid; gap: 14px; align-content: start; border-top: 1px solid var(--line); min-width: 0; }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.card-body h3 { font-size: 26px; }
+.small .card-body h3 { font-size: 19px; }
+.card-body p { color: var(--fg2); font-size: 16.5px; line-height: 1.65; }
+.card-body p b { color: var(--fg); font-weight: 600; }
+.stamp { font: 600 11.5px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--acc); border: 1px solid var(--acc); padding: 3px 7px; transform: rotate(-3deg); white-space: nowrap; }
+.stamp.ok { color: var(--acc3); border-color: var(--acc3); }
+.stamp.old { color: var(--mute); border-color: var(--mute); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font: 600 11.5px var(--f-mono); letter-spacing: .04em; text-transform: uppercase; padding: 4px 8px; background: var(--bg); color: var(--mute); border: 1px solid var(--line); }
+dl.sheet { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px; font: 400 13px var(--f-mono); letter-spacing: .01em; border-top: 1px solid var(--line); padding-top: 12px; }
+dl.sheet dt { color: var(--mute); text-transform: uppercase; font-size: 11.5px; letter-spacing: .06em; padding-top: 1px; }
+dl.sheet dd { margin: 0; }
+.play { font: 600 13px var(--f-mono); letter-spacing: .04em; text-transform: uppercase; text-decoration: none; color: var(--acc); justify-self: start; }
+.play:hover { text-decoration: underline; }
+.empty { color: var(--mute); }
+.feat { border-left: 2px solid var(--acc); padding-left: 12px; }
+.feat .mono { display: block; margin-bottom: 2px; }
+ul.adds { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+ul.adds li { position: relative; padding-left: 18px; font-size: 15.5px; color: var(--fg2); }
+ul.adds li::before { content: "/"; position: absolute; left: 0; font-family: var(--f-mono); color: var(--acc); }
+ul.adds b { color: var(--fg); font-weight: 600; }
+
+/* Pipeline : schéma animé de l'app nutrition */
+.pipe { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; padding: 50px 14px 22px; background: radial-gradient(circle, var(--line) 1px, transparent 1.4px) 0 0 / 12px 12px, var(--deep); }
+.pipe > div { position: relative; display: grid; gap: 6px; justify-items: center; text-align: center; font: 600 11.5px var(--f-mono); color: var(--fg2); text-transform: uppercase; letter-spacing: .06em; }
+.pipe .node { width: 42px; height: 42px; border: 1px solid var(--acc); display: grid; place-items: center; color: var(--acc); font: 700 16px var(--f-mono); background: var(--deep); position: relative; z-index: 1; }
+.pipe > div:not(:last-child)::after { content: ""; position: absolute; top: 21px; left: calc(50% + 22px); right: calc(-50% + 22px); height: 1px; background: repeating-linear-gradient(90deg, var(--acc) 0 4px, transparent 4px 8px); background-size: 16px 1px; animation: flow 1s linear infinite; }
+@keyframes flow { to { background-position: 16px 0; } }
+.pipe .node.ai { border-style: dashed; color: var(--acc2); border-color: var(--acc2); }
+.pipe-note { padding: 0 16px 18px; background: var(--deep); font: 400 14px/1.5 var(--f-body); color: var(--fg2); }
+.pipe-note b { color: var(--acc); font-weight: 600; }
+
+/* Agents : graphe des 10 agents */
+.agents { position: relative; aspect-ratio: 16 / 10; background: radial-gradient(circle, var(--line) 1px, transparent 1.4px) 0 0 / 12px 12px, var(--deep); }
+.agents svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.agents line { stroke: var(--line); stroke-width: 1; }
+.agents line.live { stroke: var(--acc); stroke-dasharray: 3 4; animation: dash 1.4s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -14; } }
+.agents .a { position: absolute; transform: translate(-50%, -50%); font: 600 11px var(--f-mono); letter-spacing: .02em; color: var(--fg2); background: var(--deep); border: 1px solid var(--line); padding: 3px 6px; white-space: nowrap; transition: color .2s, border-color .2s; }
+.agents .a.on { color: var(--acc); border-color: var(--acc); }
+.agents .a.boss { color: var(--bg); background: var(--fg); border-color: var(--fg); font-size: 10px; padding: 5px 9px; }
+
+/* Stack : niveaux */
+.stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.lang { background: var(--card); padding: 20px; display: grid; gap: 12px; align-content: start; }
+.lang-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.lang .big { font: 700 44px/.8 var(--f-display); color: var(--acc); }
+.lang p { color: var(--fg2); font-size: 16px; }
+.meter { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+.meter i { height: 6px; background: var(--line); }
+.meter i.f { background: var(--acc); }
+
+/* IA appliquée */
+.ai-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.ai-card { background: var(--card); padding: 22px 20px 24px; display: grid; gap: 12px; align-content: start; }
+.ai-card h3 { font-size: 19px; }
+.ai-card p { color: var(--fg2); font-size: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font: 600 11.5px var(--f-mono); letter-spacing: .04em; text-transform: uppercase; padding: 4px 8px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); }
+
+/* Méthode */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); counter-reset: s; }
+.step { background: var(--card); padding: 20px 18px 22px; display: grid; gap: 10px; align-content: start; counter-increment: s; }
+.step::before { content: counter(s, decimal-leading-zero); font: 700 28px/1 var(--f-display); color: var(--acc); }
+.step h3 { font-size: 18px; }
+.step p { color: var(--fg2); font-size: 15.5px; }
+
+/* Parcours */
+.timeline { display: grid; gap: 12px; }
+.edu .in { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 26px 24px; }
+.edu-year { font: 700 clamp(48px, 8vw, 88px)/.8 var(--f-display); color: var(--acc); min-width: 3.2ch; }
+.edu h3 { font-size: clamp(20px, 2.6vw, 30px); }
+.todo { color: var(--mute); border-bottom: 1px dashed var(--mute); }
+
+/* Contact */
+.contact { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.contact h2 { font-size: clamp(36px, 6.4vw, 80px); }
+.offers { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 24px; }
+.offer { background: var(--card); padding: 14px 18px; display: flex; justify-content: space-between; gap: 12px; }
+.offer span:last-child { font: 400 13px var(--f-mono); color: var(--mute); text-align: right; }
+.reach { display: grid; gap: 10px; }
+.reach .line { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.reach .v { font: 600 15px var(--f-mono); }
+@media (max-width: 760px) { .contact { grid-template-columns: 1fr; } }
+.foot { display: grid; gap: 10px; }
+.foot .row { justify-content: space-between; }
+
+/* Apparition au défilement */
+.rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.rv.in-view { opacity: 1; transform: none; }
+
+/* Palette de commandes (Ctrl/Cmd + K) */
+.palette { position: fixed; inset: 0; z-index: 50; display: grid; place-items: start center; padding-top: 14vh; background: rgb(0 0 0 / .5); backdrop-filter: blur(4px); }
+.palette .box { width: min(560px, calc(100% - 32px)); background: var(--card); border: 1px solid var(--line); box-shadow: 0 30px 80px rgb(0 0 0 / .45); }
+.palette input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--fg); font: 400 15px var(--f-mono); padding: 16px 18px; outline: none; }
+.palette ul { list-style: none; margin: 0; padding: 6px; max-height: 50vh; overflow: auto; }
+.palette li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; cursor: pointer; font-size: 15px; }
+.palette li span:last-child { font: 400 12px var(--f-mono); color: var(--mute); }
+.palette li[aria-selected="true"] { background: var(--bg); color: var(--acc); }
+
+/* Barre de progression de lecture */
+.progress { position: fixed; top: 0; left: 0; height: 2px; background: var(--acc); z-index: 60; width: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+  .rv { opacity: 1; transform: none; }
+}
+
+/* ---------- Version Nuit : la rue filmée derrière l'accueil ---------- */
+.film { position: absolute; inset: 0 0 auto; height: max(640px, min(100svh, 980px)); overflow: hidden; z-index: -1; }
+.film video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg), transparent 34%), linear-gradient(90deg, rgb(6 8 12 / .92), rgb(6 8 12 / .78) 30%, transparent 56%); }
+body { position: relative; }
+html { scroll-padding-top: 76px; }
+.wrap { gap: 96px; }
+.nav { margin-inline: calc(50% - 50vw); padding-inline: max(16px, calc(50vw - 580px)); background: transparent; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; transition: background .25s; }
+.nav.on { background: var(--bg); border-color: var(--line); }
+.nav .links a:not(.cta) { color: var(--fg); } .nav .links a:hover, .nav .links a[aria-current="true"] { color: var(--acc) !important; }
+.brand { font-size: 20px; }
+.hero { display: block; padding: 0; min-height: calc(max(640px, min(100svh, 980px)) - 170px); display: grid; align-items: end; grid-template-columns: minmax(0, 1fr); }
+.hero::before { display: none; }
+.hero h1 { font-size: clamp(72px, 12.5vw, 158px); }
+.hero h1 .o { -webkit-text-stroke-width: 2.5px; -webkit-text-stroke-color: var(--acc); }
+.hero .lead { color: var(--fg); max-width: 34ch; }
+.hero .btn-line { background: rgb(6 8 12 / .7); }
+.rail { grid-template-columns: repeat(4, minmax(0, 1fr)); border: 0; border-block: 1px solid var(--line); padding: 20px 0; margin-top: -48px; gap: 16px 28px; }
+.hero-main { padding-bottom: 72px; }
+.pause { position: absolute; right: 0; bottom: 0; background: rgb(6 8 12 / .7); min-height: 44px; padding: 0 14px; color: var(--fg); }
+.shot { height: auto !important; aspect-ratio: 8 / 5; background: var(--deep); } .shot video, .shot img { display: block; width: 100%; height: 100%; object-fit: cover; } .shot.entier video, .shot.entier img { object-fit: contain; }
+.card { min-width: 0; } .card-body h3, .card-body p { overflow-wrap: anywhere; } .cover .t { font-size: clamp(34px, 5vw, 56px); }
+.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.end { display: grid; gap: 22px; justify-items: start; padding-bottom: 24px; }
+.credits { color: var(--fg2); font-size: 15px; } .credits summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; } .credits ul { margin: 0; padding-left: 20px; } .credits p { margin-top: 10px; }
+@media (max-width: 760px) {
+  .wrap { gap: 76px; } .nav .links a:not(.cta) { display: none; } .nav { flex-wrap: nowrap; }
+  .film::after { background: linear-gradient(0deg, var(--bg) 14%, rgb(6 8 12 / .8) 46%, transparent 66%); } .film video { height: 78%; object-position: 50% 50%; }
+  .hero-main { padding-bottom: 60px; gap: 20px; } .kbd[data-open-palette] { font-size: 0; padding: 8px 12px; } .kbd[data-open-palette]::after { content: "Menu"; font-size: 13px; color: var(--fg); }
+  .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: -40px; } .cards { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { white-space: nowrap; font-size: 23vw; }
+}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<div class="film" aria-hidden="true"><video src="media/rue.mp4" poster="media/rue.jpg" muted loop playsinline preload="auto" tabindex="-1"></video></div>
+<div class="wrap">
+
+<nav class="nav" aria-label="Navigation principale">
+  <a class="brand" href="#top">Zol<span>ty</span></a>
+  <div class="links">
+    <a href="#projets">Projets</a>
+    <a href="#termines">Terminés</a>
+    <a href="#outils">Outils</a>
+    <a href="#stack">Stack</a>
+    <a href="#ia">IA</a>
+    <a href="#parcours">Parcours</a>
+    <button type="button" class="kbd" data-open-palette aria-label="Ouvrir la palette de commandes">⌘K</button>
+    <a class="cta" href="https://github.com/70lty" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-main">
+    <h1 class="scr" aria-label="Zolty">ZOL<span class="o">TY</span></h1>
+    <div class="tape" aria-hidden="true" style="max-width: 220px"></div>
+    <p class="lead"><b>Développeur</b> Lua, C#, Python et Swift. Des addons Garry's Mod à une app iPhone, voilà ce que je fabrique.</p>
+    <div class="row">
+      <a class="btn btn-main" href="#projets">Voir mes projets</a>
+      <a class="btn btn-line" href="https://github.com/70lty" target="_blank" rel="noopener">Mon GitHub</a>
+    </div>
+  </div>
+  <button class="kbd pause" type="button">Mettre en pause</button>
+</header>
+<div class="rail">
+  <div><span class="mono">Langages</span><span class="v">Lua · C# · Python · C++ · Swift</span></div>
+  <div><span class="mono">Terrains</span><span class="v">Garry's Mod · Blender · Windows · iOS</span></div>
+  <div><span class="mono">Open source</span><span class="v" data-depots></span></div>
+  <div><span class="mono">Heure locale</span><span class="v" data-clock>Paris</span></div>
+</div>
+
+
+<!-- ============ PROJETS EN COURS ============ -->
+<section class="sec reg" id="projets" aria-labelledby="h-proj">
+  <div class="sec-head">
+    <div><span class="idx">01 / En développement</span><h2 id="h-proj" class="scr">Projets en cours</h2></div>
+    <div class="filter" role="group" aria-label="Filtrer les projets" hidden></div>
+  </div>
+  <div class="cards" data-section="projets"></div>
+</section>
+
+<!-- ============ OUTILS OPEN SOURCE ============ -->
+<section class="sec reg" id="termines" aria-labelledby="h-done">
+  <div class="sec-head"><div><span class="idx">02 / Déjà livrés</span><h2 id="h-done" class="scr">Projets terminés</h2></div></div>
+  <div class="cards" data-section="termines"></div>
+</section>
+
+<section class="sec reg" id="outils" aria-labelledby="h-tools">
+  <div class="sec-head">
+    <div><span class="idx">03 / Open source</span><h2 id="h-tools" class="scr">Outils &amp; addons</h2></div>
+    <p>Des outils publiés sur GitHub, faits pour régler un vrai problème.</p>
+  </div>
+  <div class="cards" data-section="outils"></div>
+</section>
+
+<!-- ============ STACK ============ -->
+<section class="sec reg" id="stack" aria-labelledby="h-stack">
+  <div class="sec-head">
+    <div><span class="idx">04 / Ce que je manie</span><h2 id="h-stack" class="scr">Stack</h2></div>
+  </div>
+  <div class="stack">
+    <div class="lang rv"><div class="lang-top"><span class="big">Lua</span><span class="mono">Garry's Mod</span></div><p>Addons, correctifs, systèmes de jeu côté client et serveur.</p><div class="meter" data-lvl="9"></div></div>
+    <div class="lang rv"><div class="lang-top"><span class="big">C#</span><span class="mono">.NET · Windows</span></div><p>Outils de bureau, automatisation, applications légères.</p><div class="meter" data-lvl="7"></div></div>
+    <div class="lang rv"><div class="lang-top"><span class="big">Py</span><span class="mono">Outils · API</span></div><p>Générateurs, addons Blender, et le backend FastAPI de l'app.</p><div class="meter" data-lvl="7"></div></div>
+    <div class="lang rv"><div class="lang-top"><span class="big">Swift</span><span class="mono">SwiftUI · iOS</span></div><p>App iPhone native en cours, composants système Apple.</p><div class="meter" data-lvl="4"></div></div>
+    <div class="lang rv"><div class="lang-top"><span class="big">C++</span><span class="mono">C · bas niveau</span></div><p>Bases solides en C et C++, compréhension mémoire et performance.</p><div class="meter" data-lvl="5"></div></div>
+    <div class="lang rv"><div class="lang-top"><span class="big">AI</span><span class="mono">Agents · Prompts</span></div><p>Agents de code, skills, sorties JSON strictes, mesure de précision.</p><div class="meter" data-lvl="8"></div></div>
+  </div>
+</section>
+
+<!-- ============ IA APPLIQUÉE ============ -->
+<section class="sec reg" id="ia" aria-labelledby="h-ia">
+  <div class="sec-head">
+    <div><span class="idx">05 / Outils et méthode</span><h2 id="h-ia" class="scr">IA appliquée</h2></div>
+  </div>
+  <div class="ai-grid">
+    <div class="ai-card rv"><span class="mono acc">IA.01 / Orchestration</span><h3>Un directeur, dix agents</h3><p>Je donne une intention à l'oral, le directeur la découpe et confie chaque morceau à l'agent compétent, puis me résume : fait, reste, à décider.</p><div class="chips"><span>Claude Code</span><span>Sous-agents</span></div></div>
+    <div class="ai-card rv"><span class="mono acc">IA.02 / Skills</span><h3>Règles écrites</h3><p>Chaque domaine a son skill : design Apple natif, RGPD santé, conformité App Store, achats intégrés. Les agents les relisent avant d'agir.</p><div class="chips"><span>Skills</span><span>OWASP</span></div></div>
+    <div class="ai-card rv"><span class="mono acc">IA.03 / Fiabilité</span><h3>L'IA repère, le code calcule</h3><p>Le modèle sort du JSON strict, les chiffres viennent d'une base reconnue, et un jeu de test mesure l'erreur réelle avant d'avancer.</p><div class="chips"><span>JSON strict</span><span>Tests</span></div></div>
+    <div class="ai-card rv"><span class="mono acc">IA.04 / Mémoire</span><h3>Vault Obsidian</h3><p>Idées, décisions, recherches : tout est noté, chaque agent dans son dossier. Le projet garde sa mémoire d'une session à l'autre.</p><div class="chips"><span>Obsidian</span><span>Décisions</span></div></div>
+  </div>
+</section>
+
+<!-- ============ MÉTHODE ============ -->
+<section class="sec reg" id="methode" aria-labelledby="h-meth">
+  <div class="sec-head"><div><span class="idx">06 / Le déroulé</span><h2 id="h-meth" class="scr">Méthode</h2></div></div>
+  <div class="steps">
+    <div class="step rv"><h3>Idée</h3><p>On pose le besoin en une phrase.</p></div>
+    <div class="step rv"><h3>Cadrage</h3><p>Recherche, coûts, choix d'outils.</p></div>
+    <div class="step rv"><h3>Prototype</h3><p>Une première version qui marche, vite.</p></div>
+    <div class="step rv"><h3>Mesure</h3><p>Tests, chiffres réels, pas de suppositions.</p></div>
+    <div class="step rv"><h3>Livraison</h3><p>Code propre, publié sur GitHub.</p></div>
+    <div class="step rv"><h3>Suivi</h3><p>Correctifs et mises à jour.</p></div>
+  </div>
+</section>
+
+<!-- ============ PARCOURS ============ -->
+<section class="sec reg" id="parcours" aria-labelledby="h-edu">
+  <div class="sec-head"><div><span class="idx">07 / Expérience</span><h2 id="h-edu" class="scr">Parcours</h2></div></div>
+  <div class="timeline">
+    <div class="edu frame rv"><div class="in"><span class="edu-year">2022</span><div><h3>Premiers outils publiés</h3><span class="mono">Utilitaires Windows</span></div></div></div>
+    <div class="edu frame rv"><div class="in"><span class="edu-year">2024</span><div><h3>Addons Garry's Mod &amp; Blender</h3><span class="mono">Z-Utils · SalatReminder · collection Lua</span></div></div></div>
+    <div class="edu frame rv"><div class="in"><span class="edu-year">2026</span><div><h3>App iPhone &amp; studio d'agents IA</h3><span class="mono">SwiftUI · FastAPI · orchestration</span></div></div></div>
+  </div>
+</section>
+
+<section class="sec reg" id="suite" aria-labelledby="h-suite">
+  <div class="end">
+    <h2 id="h-suite" class="scr">Tout est sur GitHub.</h2>
+    <a class="btn btn-main" href="https://github.com/70lty" target="_blank" rel="noopener">Ouvrir 70lty</a>
+    <details class="credits"><summary>Crédits des photos de la rue</summary><ul><li><a href="https://www.flickr.com/photos/neekohfi/4517740732" target="_blank" rel="noopener">Shinjuku Neons</a>, neekoh.fi</li><li><a href="https://www.flickr.com/photos/id_1325/380533479" target="_blank" rel="noopener">Tokyo Shinjuku Kabuki-chou</a>, id_1325</li><li><a href="https://www.flickr.com/photos/seiya235/77299663" target="_blank" rel="noopener">Shinjuku at Night</a>, Carter McKendry</li><li><a href="https://www.flickr.com/photos/harryvale/3647639668" target="_blank" rel="noopener">Shinjuku</a>, Harry Vale</li><li><a href="https://www.flickr.com/photos/andreas/2991280237" target="_blank" rel="noopener">Taipei by night</a>, andreas</li></ul><p>Photos sous licence <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, recadrées, redressées et recolorées. Rue 3D et animations faites avec Remotion.</p></details>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="tape" aria-hidden="true"></div>
+  <p class="mono">Zolty / Portfolio / 2026</p>
+</footer>
+</div>
+
+<div class="palette" hidden role="dialog" aria-modal="true" aria-label="Palette de commandes">
+  <div class="box">
+    <input type="text" placeholder="Aller à…" aria-label="Rechercher une commande">
+    <ul role="listbox"></ul>
+  </div>
+</div>
+
+<script src="projets.js"></script>
+<script src="cartes.js"></script>
+<script>
+/* ---- Projets : tout vient de projets.js, écrit par l'éditeur ---- */
+document.querySelectorAll("[data-section]").forEach(box => {
+  const liste = PROJETS.filter(p => p.section === box.dataset.section && !p.cache);
+  box.innerHTML = liste.map(carte).join("");
+  box.closest("section").hidden = !liste.length;
+  document.querySelectorAll(`.links a[href="#${box.dataset.section}"]`).forEach(a => a.hidden = !liste.length);
+});
+const depots = PROJETS.filter(p => !p.cache && /^https?:\/\/(www\.)?github\.com\//i.test(p.lien)).length;
+document.querySelector("[data-depots]").textContent = `${depots} dépôt${depots > 1 ? "s" : ""} public${depots > 1 ? "s" : ""}`;
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---- Filtre : il apparaît tout seul à partir de 4 projets en cours ---- */
+{
+  const barre = document.querySelector(".filter"), cartes = [...document.querySelectorAll("[data-section=projets] .card")], n = {};
+  cartes.forEach(c => c.dataset.tags.split("|").filter(Boolean).forEach(t => n[t] = (n[t] || 0) + 1));
+  const tags = Object.keys(n).sort((a, b) => n[b] - n[a]).slice(0, 5);
+  if (cartes.length > 3 && tags.length > 1) {
+    barre.hidden = false;
+    ["Tout", ...tags].forEach((t, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.setAttribute("aria-pressed", !i); barre.append(b);
+      b.addEventListener("click", () => { barre.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); cartes.forEach(c => c.hidden = i > 0 && !c.dataset.tags.split("|").includes(t)); }); });
+  }
+}
+
+/* ---- Jauges de niveau ---- */
+document.querySelectorAll(".meter").forEach(m => {
+  const n = +m.dataset.lvl;
+  m.innerHTML = Array.from({ length: 10 }, (_, i) => `<i class="${i < n ? "f" : ""}"></i>`).join("");
+  m.setAttribute("role", "img"); m.setAttribute("aria-label", `Niveau ${n} sur 10`);
+});
+
+/* ---- Horloge de Paris ---- */
+const clock = document.querySelector("[data-clock]");
+const tick = () => clock.textContent = new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(new Date()) + " · Paris";
+tick(); setInterval(tick, 1000);
+
+/* ---- Vidéos : elles tournent seulement à l'écran, un bouton les arrête toutes ---- */
+let still = reduce;
+const vids = [...document.querySelectorAll("video")], seen = new Set(), pauseBtn = document.querySelector(".pause");
+const sync = () => { vids.forEach(v => !still && seen.has(v) ? v.play().catch(() => {}) : v.pause()); pauseBtn.textContent = still ? "Lancer les animations" : "Mettre en pause"; };
+const vio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); sync(); }, { rootMargin: "100px" });
+vids.forEach(v => { v.muted = true; vio.observe(v); });
+pauseBtn.addEventListener("click", () => { still = !still; sync(); });
+const navBar = document.querySelector(".nav"), navOn = () => navBar.classList.toggle("on", scrollY > 80);
+addEventListener("scroll", navOn, { passive: true }); navOn(); sync();
+
+/* ---- Graphe des agents ---- */
+(function agents() {
+  const box = document.querySelector("[data-agents]"); if (!box) return;
+  const svg = box.querySelector("svg");
+  const list = ["produit-ux", "ui", "mobile", "backend", "ia-vision", "nutrition", "sécurité", "business", "qa", "chercheur"];
+  const cx = 50, cy = 56, rx = 38, ry = 32;
+  const boss = document.createElement("span"); boss.className = "a boss"; boss.textContent = "Directeur";
+  boss.style.left = cx + "%"; boss.style.top = cy + "%"; box.appendChild(boss);
+  svg.setAttribute("viewBox", "0 0 100 100"); svg.setAttribute("preserveAspectRatio", "none");
+  const nodes = list.map((name, i) => {
+    const t = (i / list.length) * Math.PI * 2 - Math.PI / 2;
+    const x = cx + rx * Math.cos(t), y = cy + ry * Math.sin(t);
+    const ln = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    ln.setAttribute("x1", cx); ln.setAttribute("y1", cy); ln.setAttribute("x2", x); ln.setAttribute("y2", y);
+    ln.setAttribute("vector-effect", "non-scaling-stroke"); svg.appendChild(ln);
+    const el = document.createElement("span"); el.className = "a"; el.textContent = name;
+    el.style.left = x + "%"; el.style.top = y + "%"; box.appendChild(el);
+    return { el, ln };
+  });
+  if (reduce) { nodes.slice(0, 3).forEach(n => { n.el.classList.add("on"); n.ln.classList.add("live"); }); return; }
+  let k = 0;
+  setInterval(() => {
+    nodes.forEach(n => { n.el.classList.remove("on"); n.ln.classList.remove("live"); });
+    [k, (k + 3) % 10, (k + 7) % 10].forEach(i => { nodes[i].el.classList.add("on"); nodes[i].ln.classList.add("live"); });
+    k = (k + 1) % 10;
+  }, 1300);
+})();
+
+/* ---- Apparition au défilement + barre de progression + lien actif ---- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in-view"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+const bar = document.querySelector(".progress");
+const navLinks = [...document.querySelectorAll(".links a[href^='#']:not(.cta)")];
+addEventListener("scroll", () => {
+  const h = document.documentElement; bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
+  let cur = null; navLinks.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s && s.getBoundingClientRect().top < 160) cur = a; });
+  navLinks.forEach(a => a.setAttribute("aria-current", a === cur));
+}, { passive: true });
+
+/* ---- Décodage des titres au survol (et du nom au chargement) ---- */
+const GLYPHS = "ABCDEFGHJKLMNPRSTUVXYZ0123456789/#%";
+function scramble(el) {
+  if (el._busy || reduce) return; el._busy = true;
+  const nodes = []; (function walk(n) { n.childNodes.forEach(c => c.nodeType === 3 ? nodes.push([c, c.textContent]) : walk(c)); })(el);
+  const total = nodes.reduce((s, [, t]) => s + t.length, 0), steps = 14; let f = 0;
+  const step = () => {
+    let k = 0;
+    nodes.forEach(([n, t]) => { n.textContent = [...t].map(ch => (k++ < (f / steps) * total || ch === " ") ? ch : GLYPHS[Math.random() * GLYPHS.length | 0]).join(""); });
+    if (++f <= steps) setTimeout(step, 32); else { nodes.forEach(([n, t]) => n.textContent = t); el._busy = false; }
+  };
+  step();
+}
+document.querySelectorAll(".scr").forEach(el => el.addEventListener("mouseenter", () => scramble(el)));
+setTimeout(() => scramble(document.querySelector(".hero h1")), 250);
+
+
+/* ---- Palette de commandes ---- */
+const pal = document.querySelector(".palette"), input = pal.querySelector("input"), ul = pal.querySelector("ul");
+const CMDS = [
+  ...[...document.querySelectorAll("section[id] h2")].map(h => ({ label: h.textContent.replace(/\s+/g, " "), hint: "Section", run: () => h.closest("section").scrollIntoView() })),
+  { label: "Ouvrir GitHub", hint: "Lien", run: () => open("https://github.com/70lty", "_blank", "noopener") },
+];
+let sel = 0, shown = CMDS;
+function render() {
+  const q = input.value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+  shown = CMDS.filter(c => c.label.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").includes(q));
+  sel = Math.min(sel, Math.max(0, shown.length - 1));
+  ul.innerHTML = shown.map((c, i) => `<li role="option" aria-selected="${i === sel}" data-i="${i}"><span>${c.label}</span><span>${c.hint}</span></li>`).join("");
+}
+function openPal() { pal.hidden = false; input.value = ""; sel = 0; render(); input.focus(); }
+function closePal() { pal.hidden = true; }
+function runSel() { const c = shown[sel]; closePal(); c && c.run(); }
+document.querySelector("[data-open-palette]").addEventListener("click", openPal);
+addEventListener("keydown", e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); pal.hidden ? openPal() : closePal(); }
+  else if (!pal.hidden) {
+    if (e.key === "Escape") closePal();
+    else if (e.key === "ArrowDown") { sel = (sel + 1) % Math.max(1, shown.length); render(); e.preventDefault(); }
+    else if (e.key === "ArrowUp") { sel = (sel - 1 + shown.length) % Math.max(1, shown.length); render(); e.preventDefault(); }
+    else if (e.key === "Enter") runSel();
+  }
+});
+input.addEventListener("input", () => { sel = 0; render(); });
+ul.addEventListener("click", e => { const li = e.target.closest("li"); if (li) { sel = +li.dataset.i; runSel(); } });
+pal.addEventListener("click", e => { if (e.target === pal) closePal(); });
+</script>
+</body>
+</html>
