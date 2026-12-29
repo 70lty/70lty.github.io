@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arcane showcase</title>
+<meta name="claude:search" content="A video gallery of motion-design showcase clips for a set of UI concept screens: product cards, a loader window and a menu. Pick a clip to play it. Dark page with 5 full films and 24 short vertical variants, filterable by animation. Also called a reel or portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* layout: one dark column, big films first, then two grids of vertical clips */
+:root{--bg:#09080d;--panel:#121018;--line:#262230;--text:#ece9f3;--mute:#8d879c;--accent:#a468ff;--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"DM Sans",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:400 16px/1.5 var(--body)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1200px;margin:0 auto;padding:56px 20px 8px}
+h1{font:700 clamp(36px,7vw,72px)/1 var(--display);letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
+header p{color:var(--mute);max-width:60ch;margin:0}
+.note{display:inline-block;margin-top:16px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mute)}
+main{max-width:1200px;margin:0 auto;padding:0 20px 80px}
+h2{font:700 22px/1.2 var(--display);margin:48px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 18px;font-size:14px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.filters button{font:500 14px var(--body);color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.filters button:focus-visible,.play:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.films{align-items:start;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.play{position:relative;display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer;aspect-ratio:9/16}
+.f .play{aspect-ratio:16/9}.f.tall .play{aspect-ratio:9/16;max-height:520px;margin:0 auto;width:auto}
+.f.tall{align-items:center}.f.tall figcaption{align-self:stretch}
+video{width:100%;height:100%;object-fit:cover;display:block}
+.ico{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(9,8,13,.72);border:1px solid rgba(255,255,255,.25)}
+.ico::after{content:"";position:absolute;left:13px;top:10px;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.playing .ico::after{left:11px;top:10px;width:4px;height:14px;border:0;border-left:4px solid #fff;border-right:4px solid #fff;width:12px;box-sizing:border-box;height:14px}
+.card[hidden]{display:none}
+figcaption{padding:12px 14px 14px;font-size:14px}
+figcaption b{font:700 15px var(--display);margin-right:4px}
+figcaption small{display:block;color:var(--mute);margin-top:2px}
+.meta{color:var(--mute)}
+.tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.t{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--mute)}
+.card[data-acc=violet]{--c:#a468ff}.card[data-acc=vert]{--c:#46f08a}.card[data-acc=orange]{--c:#ff9b3d}.card[data-acc=cyan]{--c:#4ad7ff}.card[data-acc=rose]{--c:#ff7ab8}
+.card.v{border-top:3px solid var(--c)}
+footer{max-width:1200px;margin:0 auto;padding:0 20px 56px;color:var(--mute);font-size:13px}
+</style>
+<header>
+<h1>Arcane showcase</h1>
+<p>Motion-design clips for our UI concept screens: product cards, the loader window and the menu. Tap a clip to play it.</p>
+<span class="note">All screens are mockups. Concept only.</span>
+</header>
+<main>
+<h2>Films</h2>
+<p class="sub">Full cuts, no sound.</p>
+<div class="films"><figure class="card f "><button class="play" aria-label="Play Showcase"><video muted loop playsinline preload="none" poster="media/main.jpg" src="media/main.mp4"></video><span class="ico"></span></button><figcaption><b>Showcase</b> <span class="meta">16:9 · 28 s</span><small>Full film: loader, drop, ranking, NOVA, Z Solutions, three cards</small></figcaption></figure><figure class="card f "><button class="play" aria-label="Play Film A"><video muted loop playsinline preload="none" poster="media/filmA.jpg" src="media/filmA.mp4"></video><span class="ico"></span></button><figcaption><b>Film A</b> <span class="meta">16:9 · 26 s</span><small>Violet open, side push, drop and ranking</small></figcaption></figure><figure class="card f "><button class="play" aria-label="Play Film B"><video muted loop playsinline preload="none" poster="media/filmB.jpg" src="media/filmB.mp4"></video><span class="ico"></span></button><figcaption><b>Film B</b> <span class="meta">16:9 · 24 s</span><small>Green open, zoom through, ranking first</small></figcaption></figure><figure class="card f "><button class="play" aria-label="Play Film C"><video muted loop playsinline preload="none" poster="media/filmC.jpg" src="media/filmC.mp4"></video><span class="ico"></span></button><figcaption><b>Film C</b> <span class="meta">16:9 · 22 s</span><small>Orange open, focus pull, no animations</small></figcaption></figure><figure class="card f tall"><button class="play" aria-label="Play Film D"><video muted loop playsinline preload="none" poster="media/filmD.jpg" src="media/filmD.mp4"></video><span class="ico"></span></button><figcaption><b>Film D</b> <span class="meta">9:16 · 20 s</span><small>Vertical cut for TikTok</small></figcaption></figure></div>
+
+<h2>Series 1</h2>
+<p class="sub">12 vertical clips, 9:16. Different accent, transition and animations.</p>
+<div class="filters" role="group" aria-label="Filter series 1">
+<button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="drop">Card drop</button><button aria-pressed="false" data-f="ranking">Ranking</button>
+</div>
+<div class="grid" id="g1"><figure class="card v" data-acc="violet" data-tags="drop"><button class="play" aria-label="Play Drop it in"><video muted loop playsinline preload="none" poster="media/v01.jpg" src="media/v01.mp4"></video><span class="ico"></span></button><figcaption><b>V01</b> Drop it in<small>violet · Push vertical</small><div class="tags"><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="vert" data-tags="drop ranking"><button class="play" aria-label="Play Ranked. Best first."><video muted loop playsinline preload="none" poster="media/v02.jpg" src="media/v02.mp4"></video><span class="ico"></span></button><figcaption><b>V02</b> Ranked. Best first.<small>vert · Zoom through</small><div class="tags"><span class="t">drop</span><span class="t">ranking</span></div></figcaption></figure><figure class="card v" data-acc="orange" data-tags="ranking"><button class="play" aria-label="Play Run the show"><video muted loop playsinline preload="none" poster="media/v03.jpg" src="media/v03.mp4"></video><span class="ico"></span></button><figcaption><b>V03</b> Run the show<small>orange · Whip</small><div class="tags"><span class="t">ranking</span></div></figcaption></figure><figure class="card v" data-acc="cyan" data-tags=""><button class="play" aria-label="Play Every screen, one look"><video muted loop playsinline preload="none" poster="media/v04.jpg" src="media/v04.mp4"></video><span class="ico"></span></button><figcaption><b>V04</b> Every screen, one look<small>cyan · Focus pull</small><div class="tags"></div></figcaption></figure><figure class="card v" data-acc="rose" data-tags="ranking"><button class="play" aria-label="Play One page, all of it"><video muted loop playsinline preload="none" poster="media/v05.jpg" src="media/v05.mp4"></video><span class="ico"></span></button><figcaption><b>V05</b> One page, all of it<small>rose · Push vertical</small><div class="tags"><span class="t">ranking</span></div></figcaption></figure><figure class="card v" data-acc="violet" data-tags="drop ranking"><button class="play" aria-label="Play Room for one more"><video muted loop playsinline preload="none" poster="media/v06.jpg" src="media/v06.mp4"></video><span class="ico"></span></button><figcaption><b>V06</b> Room for one more<small>violet · Focus pull</small><div class="tags"><span class="t">drop</span><span class="t">ranking</span></div></figcaption></figure><figure class="card v" data-acc="vert" data-tags="drop"><button class="play" aria-label="Play All in one place"><video muted loop playsinline preload="none" poster="media/v07.jpg" src="media/v07.mp4"></video><span class="ico"></span></button><figcaption><b>V07</b> All in one place<small>vert · Whip</small><div class="tags"><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="orange" data-tags=""><button class="play" aria-label="Play Swap the card"><video muted loop playsinline preload="none" poster="media/v08.jpg" src="media/v08.mp4"></video><span class="ico"></span></button><figcaption><b>V08</b> Swap the card<small>orange · Zoom through</small><div class="tags"></div></figcaption></figure><figure class="card v" data-acc="cyan" data-tags="ranking"><button class="play" aria-label="Play Fresh look"><video muted loop playsinline preload="none" poster="media/v09.jpg" src="media/v09.mp4"></video><span class="ico"></span></button><figcaption><b>V09</b> Fresh look<small>cyan · Zoom through</small><div class="tags"><span class="t">ranking</span></div></figcaption></figure><figure class="card v" data-acc="rose" data-tags="drop"><button class="play" aria-label="Play Every screen"><video muted loop playsinline preload="none" poster="media/v10.jpg" src="media/v10.mp4"></video><span class="ico"></span></button><figcaption><b>V10</b> Every screen<small>rose · Focus pull</small><div class="tags"><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="violet" data-tags="drop ranking"><button class="play" aria-label="Play Ranked. Best first."><video muted loop playsinline preload="none" poster="media/v11.jpg" src="media/v11.mp4"></video><span class="ico"></span></button><figcaption><b>V11</b> Ranked. Best first.<small>violet · Push vertical</small><div class="tags"><span class="t">drop</span><span class="t">ranking</span></div></figcaption></figure><figure class="card v" data-acc="orange" data-tags="drop ranking"><button class="play" aria-label="Play Choose your side"><video muted loop playsinline preload="none" poster="media/v12.jpg" src="media/v12.mp4"></video><span class="ico"></span></button><figcaption><b>V12</b> Choose your side<small>orange · Whip</small><div class="tags"><span class="t">drop</span><span class="t">ranking</span></div></figcaption></figure></div>
+
+<h2>Series 2</h2>
+<p class="sub">12 vertical clips, 9:16. Every clip has the card drop, and the text keeps moving from shot to shot.</p>
+<div class="grid" id="g2"><figure class="card v" data-acc="violet" data-tags="drop"><button class="play" aria-label="Play Ruby, same loader"><video muted loop playsinline preload="none" poster="media/w01.jpg" src="media/w01.mp4"></video><span class="ico"></span></button><figcaption><b>W01</b> Ruby, same loader<small>violet · Push vertical</small><div class="tags"><span class="t">family A</span><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="vert" data-tags="drop"><button class="play" aria-label="Play One more, one page"><video muted loop playsinline preload="none" poster="media/w02.jpg" src="media/w02.mp4"></video><span class="ico"></span></button><figcaption><b>W02</b> One more, one page<small>vert · Zoom through</small><div class="tags"><span class="t">family B</span><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="vert" data-tags="drop"><button class="play" aria-label="Play Avada moves in"><video muted loop playsinline preload="none" poster="media/w03.jpg" src="media/w03.mp4"></video><span class="ico"></span></button><figcaption><b>W03</b> Avada moves in<small>vert · Zoom through</small><div class="tags"><span class="t">family C</span><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="violet" data-tags="drop"><button class="play" aria-label="Play One click, one light"><video muted loop playsinline preload="none" poster="media/w04.jpg" src="media/w04.mp4"></video><span class="ico"></span></button><figcaption><b>W04</b> One click, one light<small>violet · Push vertical</small><div class="tags"><span class="t">family D</span><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="orange" data-tags="drop"><button class="play" aria-label="Play Rob Run, big whip"><video muted loop playsinline preload="none" poster="media/w05.jpg" src="media/w05.mp4"></video><span class="ico"></span></button><figcaption><b>W05</b> Rob Run, big whip<small>orange · Whip</small><div class="tags"><span class="t">family A</span><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="vert" data-tags="drop"><button class="play" aria-label="Play Room for more"><video muted loop playsinline preload="none" poster="media/w06.jpg" src="media/w06.mp4"></video><span class="ico"></span></button><figcaption><b>W06</b> Room for more<small>vert · Push vertical</small><div class="tags"><span class="t">family B</span><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="violet" data-tags="drop"><button class="play" aria-label="Play Ruby finds a home"><video muted loop playsinline preload="none" poster="media/w07.jpg" src="media/w07.mp4"></video><span class="ico"></span></button><figcaption><b>W07</b> Ruby finds a home<small>violet · Focus pull</small><div class="tags"><span class="t">family C</span><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="orange" data-tags="drop"><button class="play" aria-label="Play Sign in, light up"><video muted loop playsinline preload="none" poster="media/w08.jpg" src="media/w08.mp4"></video><span class="ico"></span></button><figcaption><b>W08</b> Sign in, light up<small>orange · Zoom through</small><div class="tags"><span class="t">family D</span><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="vert" data-tags="drop"><button class="play" aria-label="Play Avada, new page"><video muted loop playsinline preload="none" poster="media/w09.jpg" src="media/w09.mp4"></video><span class="ico"></span></button><figcaption><b>W09</b> Avada, new page<small>vert · Focus pull</small><div class="tags"><span class="t">family A</span><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="violet" data-tags="drop"><button class="play" aria-label="Play And another"><video muted loop playsinline preload="none" poster="media/w10.jpg" src="media/w10.mp4"></video><span class="ico"></span></button><figcaption><b>W10</b> And another<small>violet · Whip</small><div class="tags"><span class="t">family B</span><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="orange" data-tags="drop"><button class="play" aria-label="Play Rob Run travels"><video muted loop playsinline preload="none" poster="media/w11.jpg" src="media/w11.mp4"></video><span class="ico"></span></button><figcaption><b>W11</b> Rob Run travels<small>orange · Push vertical</small><div class="tags"><span class="t">family C</span><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="cyan" data-tags="drop"><button class="play" aria-label="Play Welcome back"><video muted loop playsinline preload="none" poster="media/w12.jpg" src="media/w12.mp4"></video><span class="ico"></span></button><figcaption><b>W12</b> Welcome back<small>cyan · Whip</small><div class="tags"><span class="t">family D</span><span class="t">drop</span></div></figcaption></figure></div>
+</main>
+<footer>Posters and clips are compressed for the web. Full quality files are in the project.</footer>
+<script>
+(function(){
+  var cur=null;
+  function stop(c){var v=c.querySelector('video');v.pause();c.classList.remove('playing')}
+  document.querySelectorAll('.play').forEach(function(b){
+    b.addEventListener('click',function(){
+      var c=b.closest('.card'),v=b.querySelector('video');
+      if(cur&&cur!==c)stop(cur);
+      if(c.classList.contains('playing')){stop(c);cur=null;return}
+      v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});
+      c.classList.add('playing');cur=c;
+    });
+  });
+  document.querySelectorAll('.filters button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      var f=b.dataset.f;
+      document.querySelectorAll('#g1 .card').forEach(function(c){
+        var t=(c.dataset.tags||'').split(' ');c.hidden=!(f==='all'||t.indexOf(f)>-1);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
