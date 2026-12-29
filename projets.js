@@ -22,15 +22,18 @@ window.PROJETS = [
     "media": {
       "type": "image",
       "src": "media/projets/easymeal.webp"
-    }
+    },
+    "lienTexte": "",
+    "cadrage": "remplir",
+    "cache": false
   },
   {
     "id": "ui-imgui",
     "section": "projets",
-    "nom": "UI Dear ImGui",
+    "nom": "Arcane Cheat",
     "theme": "Design d'interface",
     "etat": "encours",
-    "description": "Des menus dessinés avec *Dear ImGui*, chacun avec sa propre identité visuelle.",
+    "description": "Loader signé avec CDN chiffré. Marvel Rivals , Rob Run et Arcane / Hogwarts Legacy.",
     "points": [
       "*Avada* : thème vert, pour ArcaneMP",
       "*Rob Run* : thème orange",
@@ -46,7 +49,9 @@ window.PROJETS = [
       "src": "media/projets/ui-imgui.mp4",
       "poster": "media/projets/ui-imgui.jpg"
     },
-    "cadrage": "entier"
+    "cadrage": "entier",
+    "lienTexte": "",
+    "cache": false
   },
   {
     "id": "myhomio",
