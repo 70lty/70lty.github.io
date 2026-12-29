@@ -1,99 +1,322 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arcane showcase</title>
-<meta name="claude:search" content="A video gallery of motion-design showcase clips for a set of UI concept screens: product cards, a loader window and a menu. Pick a clip to play it. Dark page with 5 full films and 24 short vertical variants, filterable by animation. Also called a reel or portfolio.">
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* layout: one dark column, big films first, then two grids of vertical clips */
-:root{--bg:#09080d;--panel:#121018;--line:#262230;--text:#ece9f3;--mute:#8d879c;--accent:#a468ff;--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"DM Sans",system-ui,sans-serif;color-scheme:dark}
+/* layout: one dark column; sections of media cards; edit mode adds a floating toolbar and per-card tools */
+:root{--bg:#09080d;--panel:#121018;--panel2:#1a1722;--line:#262230;--text:#ece9f3;--mute:#8d879c;--accent:#a468ff;--danger:#ff6b6b;--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"DM Sans",system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--text);font:400 16px/1.5 var(--body)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,input,select,textarea{font:inherit;color:inherit}
 </style>
 </head>
 <body>
 <style>
 header{max-width:1200px;margin:0 auto;padding:56px 20px 8px}
 h1{font:700 clamp(36px,7vw,72px)/1 var(--display);letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
-header p{color:var(--mute);max-width:60ch;margin:0}
+.intro{color:var(--mute);max-width:60ch;margin:0}
 .note{display:inline-block;margin-top:16px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mute)}
-main{max-width:1200px;margin:0 auto;padding:0 20px 80px}
-h2{font:700 22px/1.2 var(--display);margin:48px 0 4px;letter-spacing:-.01em}
+main{max-width:1200px;margin:0 auto;padding:0 20px 140px}
+h2{font:700 22px/1.2 var(--display);margin:0 0 4px;letter-spacing:-.01em}
+.sec{margin-top:48px}
 .sub{color:var(--mute);margin:0 0 18px;font-size:14px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.filters button{font:500 14px var(--body);color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
-.filters button:focus-visible,.play:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
-.films{align-items:start;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.card{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.play{position:relative;display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer;aspect-ratio:9/16}
-.f .play{aspect-ratio:16/9}.f.tall .play{aspect-ratio:9/16;max-height:520px;margin:0 auto;width:auto}
-.f.tall{align-items:center}.f.tall figcaption{align-self:stretch}
-video{width:100%;height:100%;object-fit:cover;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chips button{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;gap:16px;align-items:start}
+.L-tall{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.L-wide{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.L-square{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{position:relative;margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card[hidden]{display:none}
+.card.acc{border-top:3px solid var(--c)}
+.media{position:relative;display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer}
+.L-tall .media{aspect-ratio:9/16}.L-wide .media{aspect-ratio:16/9}.L-square .media{aspect-ratio:1/1}
+.media video,.media img{width:100%;height:100%;object-fit:cover;display:block}
+.media.fit video,.media.fit img{object-fit:contain}
+.nomedia{display:grid;place-items:center;height:100%;color:var(--mute);font-size:14px}
 .ico{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(9,8,13,.72);border:1px solid rgba(255,255,255,.25)}
 .ico::after{content:"";position:absolute;left:13px;top:10px;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
-.playing .ico::after{left:11px;top:10px;width:4px;height:14px;border:0;border-left:4px solid #fff;border-right:4px solid #fff;width:12px;box-sizing:border-box;height:14px}
-.card[hidden]{display:none}
+.playing .ico::after{left:11px;top:10px;border:0;border-left:4px solid #fff;border-right:4px solid #fff;width:12px;height:14px}
+.isimg .ico{display:none}
 figcaption{padding:12px 14px 14px;font-size:14px}
-figcaption b{font:700 15px var(--display);margin-right:4px}
+figcaption b{font:700 15px var(--display)}
 figcaption small{display:block;color:var(--mute);margin-top:2px}
-.meta{color:var(--mute)}
 .tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .t{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--mute)}
-.card[data-acc=violet]{--c:#a468ff}.card[data-acc=vert]{--c:#46f08a}.card[data-acc=orange]{--c:#ff9b3d}.card[data-acc=cyan]{--c:#4ad7ff}.card[data-acc=rose]{--c:#ff7ab8}
-.card.v{border-top:3px solid var(--c)}
 footer{max-width:1200px;margin:0 auto;padding:0 20px 56px;color:var(--mute);font-size:13px}
+/* edit mode */
+.tools{display:none}
+.editing .tools{display:flex;gap:4px;flex-wrap:wrap;padding:8px 10px;border-top:1px solid var(--line);background:var(--panel2)}
+.tools button,.bar button,.sechead button,.addtile,.btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:13px}
+.tools button:hover,.bar button:hover:not(:disabled),.sechead button:hover,.addtile:hover,.btn:hover{border-color:var(--accent)}
+.tools .del,.btn.del{color:var(--danger)}
+.editing [contenteditable]{outline:1px dashed var(--line);outline-offset:4px;border-radius:4px}
+.sechead{display:none}
+.editing .sechead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.editing .sechead.hide-in-edit,.editing .viewhead{display:none}
+.sechead input[type=text]{flex:1 1 180px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-width:0}
+.sechead select{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.sechead label{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.addtile{display:none;min-height:120px;align-items:center;justify-content:center;border-style:dashed;color:var(--mute);text-align:center;padding:16px}
+.editing .addtile{display:flex}
+.L-tall .addtile{aspect-ratio:9/16}.L-wide .addtile{aspect-ratio:16/9}.L-square .addtile{aspect-ratio:1/1}
+.drop{outline:2px dashed var(--accent);outline-offset:6px}
+.card.dragging{opacity:.4}
+.card.ob{box-shadow:-5px 0 0 var(--accent)}.card.oa{box-shadow:5px 0 0 var(--accent)}
+.sec.dz .grid{outline:2px dashed var(--accent);outline-offset:8px}
+.tools select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:13px;max-width:100%}
+.editing .card{cursor:grab}
+.bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 24px);background:rgba(18,16,24,.94);border:1px solid var(--line);border-radius:14px;padding:8px 10px;box-shadow:0 10px 40px rgba(0,0,0,.5);z-index:20}
+.bar .primary{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:500}
+.bar button:disabled{opacity:.4;cursor:default}
+.bar .st{font-size:13px;color:var(--mute);padding:0 6px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--text);color:var(--bg);border-radius:10px;padding:8px 14px;font-size:14px;z-index:30;display:flex;gap:12px;align-items:center;max-width:calc(100% - 24px)}
+.toast button{background:none;border:0;color:var(--bg);text-decoration:underline;cursor:pointer;padding:0}
+.ov{position:fixed;inset:0;background:rgba(5,4,8,.78);z-index:40;display:grid;place-items:center;padding:16px;overflow:auto}
+.dlg{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;width:min(560px,100%);max-height:calc(100% - 8px);overflow:auto;display:grid;gap:12px}
+.dlg h3{margin:0;font:700 18px var(--display)}
+.dlg label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.dlg input[type=text],.dlg textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--text);width:100%}
+.dlg .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.sw[aria-pressed=true]{border-color:#fff}
+.prev{display:flex;gap:12px;align-items:flex-start}
+.prev .pv{width:110px;flex:none;background:#000;border-radius:8px;overflow:hidden}
+.prev .pv video,.prev .pv img{width:100%;display:block}
+.lb img{max-width:100%;max-height:calc(100vh - 32px);border-radius:10px}
 </style>
-<header>
-<h1>Arcane showcase</h1>
-<p>Motion-design clips for our UI concept screens: product cards, the loader window and the menu. Tap a clip to play it.</p>
-<span class="note">All screens are mockups. Concept only.</span>
-</header>
-<main>
-<h2>Films</h2>
-<p class="sub">Full cuts, no sound.</p>
-<div class="films"><figure class="card f "><button class="play" aria-label="Play Showcase"><video muted loop playsinline preload="none" poster="media/main.jpg" src="media/main.mp4"></video><span class="ico"></span></button><figcaption><b>Showcase</b> <span class="meta">16:9 · 28 s</span><small>Full film: loader, drop, ranking, NOVA, Z Solutions, three cards</small></figcaption></figure><figure class="card f "><button class="play" aria-label="Play Film A"><video muted loop playsinline preload="none" poster="media/filmA.jpg" src="media/filmA.mp4"></video><span class="ico"></span></button><figcaption><b>Film A</b> <span class="meta">16:9 · 26 s</span><small>Violet open, side push, drop and ranking</small></figcaption></figure><figure class="card f "><button class="play" aria-label="Play Film B"><video muted loop playsinline preload="none" poster="media/filmB.jpg" src="media/filmB.mp4"></video><span class="ico"></span></button><figcaption><b>Film B</b> <span class="meta">16:9 · 24 s</span><small>Green open, zoom through, ranking first</small></figcaption></figure><figure class="card f "><button class="play" aria-label="Play Film C"><video muted loop playsinline preload="none" poster="media/filmC.jpg" src="media/filmC.mp4"></video><span class="ico"></span></button><figcaption><b>Film C</b> <span class="meta">16:9 · 22 s</span><small>Orange open, focus pull, no animations</small></figcaption></figure><figure class="card f tall"><button class="play" aria-label="Play Film D"><video muted loop playsinline preload="none" poster="media/filmD.jpg" src="media/filmD.mp4"></video><span class="ico"></span></button><figcaption><b>Film D</b> <span class="meta">9:16 · 20 s</span><small>Vertical cut for TikTok</small></figcaption></figure></div>
-
-<h2>Series 1</h2>
-<p class="sub">12 vertical clips, 9:16. Different accent, transition and animations.</p>
-<div class="filters" role="group" aria-label="Filter series 1">
-<button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="drop">Card drop</button><button aria-pressed="false" data-f="ranking">Ranking</button>
-</div>
-<div class="grid" id="g1"><figure class="card v" data-acc="violet" data-tags="drop"><button class="play" aria-label="Play Drop it in"><video muted loop playsinline preload="none" poster="media/v01.jpg" src="media/v01.mp4"></video><span class="ico"></span></button><figcaption><b>V01</b> Drop it in<small>violet · Push vertical</small><div class="tags"><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="vert" data-tags="drop ranking"><button class="play" aria-label="Play Ranked. Best first."><video muted loop playsinline preload="none" poster="media/v02.jpg" src="media/v02.mp4"></video><span class="ico"></span></button><figcaption><b>V02</b> Ranked. Best first.<small>vert · Zoom through</small><div class="tags"><span class="t">drop</span><span class="t">ranking</span></div></figcaption></figure><figure class="card v" data-acc="orange" data-tags="ranking"><button class="play" aria-label="Play Run the show"><video muted loop playsinline preload="none" poster="media/v03.jpg" src="media/v03.mp4"></video><span class="ico"></span></button><figcaption><b>V03</b> Run the show<small>orange · Whip</small><div class="tags"><span class="t">ranking</span></div></figcaption></figure><figure class="card v" data-acc="cyan" data-tags=""><button class="play" aria-label="Play Every screen, one look"><video muted loop playsinline preload="none" poster="media/v04.jpg" src="media/v04.mp4"></video><span class="ico"></span></button><figcaption><b>V04</b> Every screen, one look<small>cyan · Focus pull</small><div class="tags"></div></figcaption></figure><figure class="card v" data-acc="rose" data-tags="ranking"><button class="play" aria-label="Play One page, all of it"><video muted loop playsinline preload="none" poster="media/v05.jpg" src="media/v05.mp4"></video><span class="ico"></span></button><figcaption><b>V05</b> One page, all of it<small>rose · Push vertical</small><div class="tags"><span class="t">ranking</span></div></figcaption></figure><figure class="card v" data-acc="violet" data-tags="drop ranking"><button class="play" aria-label="Play Room for one more"><video muted loop playsinline preload="none" poster="media/v06.jpg" src="media/v06.mp4"></video><span class="ico"></span></button><figcaption><b>V06</b> Room for one more<small>violet · Focus pull</small><div class="tags"><span class="t">drop</span><span class="t">ranking</span></div></figcaption></figure><figure class="card v" data-acc="vert" data-tags="drop"><button class="play" aria-label="Play All in one place"><video muted loop playsinline preload="none" poster="media/v07.jpg" src="media/v07.mp4"></video><span class="ico"></span></button><figcaption><b>V07</b> All in one place<small>vert · Whip</small><div class="tags"><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="orange" data-tags=""><button class="play" aria-label="Play Swap the card"><video muted loop playsinline preload="none" poster="media/v08.jpg" src="media/v08.mp4"></video><span class="ico"></span></button><figcaption><b>V08</b> Swap the card<small>orange · Zoom through</small><div class="tags"></div></figcaption></figure><figure class="card v" data-acc="cyan" data-tags="ranking"><button class="play" aria-label="Play Fresh look"><video muted loop playsinline preload="none" poster="media/v09.jpg" src="media/v09.mp4"></video><span class="ico"></span></button><figcaption><b>V09</b> Fresh look<small>cyan · Zoom through</small><div class="tags"><span class="t">ranking</span></div></figcaption></figure><figure class="card v" data-acc="rose" data-tags="drop"><button class="play" aria-label="Play Every screen"><video muted loop playsinline preload="none" poster="media/v10.jpg" src="media/v10.mp4"></video><span class="ico"></span></button><figcaption><b>V10</b> Every screen<small>rose · Focus pull</small><div class="tags"><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="violet" data-tags="drop ranking"><button class="play" aria-label="Play Ranked. Best first."><video muted loop playsinline preload="none" poster="media/v11.jpg" src="media/v11.mp4"></video><span class="ico"></span></button><figcaption><b>V11</b> Ranked. Best first.<small>violet · Push vertical</small><div class="tags"><span class="t">drop</span><span class="t">ranking</span></div></figcaption></figure><figure class="card v" data-acc="orange" data-tags="drop ranking"><button class="play" aria-label="Play Choose your side"><video muted loop playsinline preload="none" poster="media/v12.jpg" src="media/v12.mp4"></video><span class="ico"></span></button><figcaption><b>V12</b> Choose your side<small>orange · Whip</small><div class="tags"><span class="t">drop</span><span class="t">ranking</span></div></figcaption></figure></div>
-
-<h2>Series 2</h2>
-<p class="sub">12 vertical clips, 9:16. Every clip has the card drop, and the text keeps moving from shot to shot.</p>
-<div class="grid" id="g2"><figure class="card v" data-acc="violet" data-tags="drop"><button class="play" aria-label="Play Ruby, same loader"><video muted loop playsinline preload="none" poster="media/w01.jpg" src="media/w01.mp4"></video><span class="ico"></span></button><figcaption><b>W01</b> Ruby, same loader<small>violet · Push vertical</small><div class="tags"><span class="t">family A</span><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="vert" data-tags="drop"><button class="play" aria-label="Play One more, one page"><video muted loop playsinline preload="none" poster="media/w02.jpg" src="media/w02.mp4"></video><span class="ico"></span></button><figcaption><b>W02</b> One more, one page<small>vert · Zoom through</small><div class="tags"><span class="t">family B</span><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="vert" data-tags="drop"><button class="play" aria-label="Play Avada moves in"><video muted loop playsinline preload="none" poster="media/w03.jpg" src="media/w03.mp4"></video><span class="ico"></span></button><figcaption><b>W03</b> Avada moves in<small>vert · Zoom through</small><div class="tags"><span class="t">family C</span><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="violet" data-tags="drop"><button class="play" aria-label="Play One click, one light"><video muted loop playsinline preload="none" poster="media/w04.jpg" src="media/w04.mp4"></video><span class="ico"></span></button><figcaption><b>W04</b> One click, one light<small>violet · Push vertical</small><div class="tags"><span class="t">family D</span><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="orange" data-tags="drop"><button class="play" aria-label="Play Rob Run, big whip"><video muted loop playsinline preload="none" poster="media/w05.jpg" src="media/w05.mp4"></video><span class="ico"></span></button><figcaption><b>W05</b> Rob Run, big whip<small>orange · Whip</small><div class="tags"><span class="t">family A</span><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="vert" data-tags="drop"><button class="play" aria-label="Play Room for more"><video muted loop playsinline preload="none" poster="media/w06.jpg" src="media/w06.mp4"></video><span class="ico"></span></button><figcaption><b>W06</b> Room for more<small>vert · Push vertical</small><div class="tags"><span class="t">family B</span><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="violet" data-tags="drop"><button class="play" aria-label="Play Ruby finds a home"><video muted loop playsinline preload="none" poster="media/w07.jpg" src="media/w07.mp4"></video><span class="ico"></span></button><figcaption><b>W07</b> Ruby finds a home<small>violet · Focus pull</small><div class="tags"><span class="t">family C</span><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="orange" data-tags="drop"><button class="play" aria-label="Play Sign in, light up"><video muted loop playsinline preload="none" poster="media/w08.jpg" src="media/w08.mp4"></video><span class="ico"></span></button><figcaption><b>W08</b> Sign in, light up<small>orange · Zoom through</small><div class="tags"><span class="t">family D</span><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="vert" data-tags="drop"><button class="play" aria-label="Play Avada, new page"><video muted loop playsinline preload="none" poster="media/w09.jpg" src="media/w09.mp4"></video><span class="ico"></span></button><figcaption><b>W09</b> Avada, new page<small>vert · Focus pull</small><div class="tags"><span class="t">family A</span><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="violet" data-tags="drop"><button class="play" aria-label="Play And another"><video muted loop playsinline preload="none" poster="media/w10.jpg" src="media/w10.mp4"></video><span class="ico"></span></button><figcaption><b>W10</b> And another<small>violet · Whip</small><div class="tags"><span class="t">family B</span><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="orange" data-tags="drop"><button class="play" aria-label="Play Rob Run travels"><video muted loop playsinline preload="none" poster="media/w11.jpg" src="media/w11.mp4"></video><span class="ico"></span></button><figcaption><b>W11</b> Rob Run travels<small>orange · Push vertical</small><div class="tags"><span class="t">family C</span><span class="t">drop</span></div></figcaption></figure><figure class="card v" data-acc="cyan" data-tags="drop"><button class="play" aria-label="Play Welcome back"><video muted loop playsinline preload="none" poster="media/w12.jpg" src="media/w12.mp4"></video><span class="ico"></span></button><figcaption><b>W12</b> Welcome back<small>cyan · Whip</small><div class="tags"><span class="t">family D</span><span class="t">drop</span></div></figcaption></figure></div>
-</main>
-<footer>Posters and clips are compressed for the web. Full quality files are in the project.</footer>
+<div id="app"></div>
+<div id="ui"></div>
+<input type="file" id="pick" multiple accept="video/*,image/*" hidden>
+<script type="application/json" id="state">{"title": "Arcane showcase", "intro": "Motion-design clips for our UI concept screens: product cards, the loader window and the menu. Tap a clip to play it.", "note": "All screens are real capture of UI. Motion design made with AI.", "footer": "Clips are compressed for the web.", "sections": [{"id": "s0", "title": "Films", "sub": "Full cuts, no sound.", "layout": "wide", "filters": false, "cards": [{"id": "main", "type": "video", "src": "media/main.mp4", "poster": "media/main.jpg", "title": "Showcase", "note": "16:9 · 28 s · Full film: loader, drop, ranking, NOVA, Z Solutions, three cards", "tags": [], "accent": ""}]}, {"id": "xs4saosb", "title": "Other Loader showcase", "sub": "Other Loader showcase", "layout": "square", "filters": false, "cards": [{"id": "filmA", "type": "video", "src": "media/filmA.mp4", "poster": "media/filmA.jpg", "title": "Film A", "note": "16:9 · 26 s · Violet open, side push, drop and ranking", "tags": [], "accent": ""}, {"id": "filmB", "type": "video", "src": "media/filmB.mp4", "poster": "media/filmB.jpg", "title": "Film B", "note": "16:9 · 24 s · Green open, zoom through, ranking first", "tags": [], "accent": ""}, {"id": "filmC", "type": "video", "src": "media/filmC.mp4", "poster": "media/filmC.jpg", "title": "Film C", "note": "16:9 · 22 s · Orange open, focus pull, no animations", "tags": [], "accent": ""}, {"id": "filmD", "type": "video", "src": "media/filmD.mp4", "poster": "media/filmD.jpg", "title": "Film D", "note": "9:16 · 20 s · Vertical cut for TikTok", "tags": [], "accent": "", "fit": true}]}, {"id": "s1", "title": "Tiktok, medias - Series 1", "sub": "12 vertical clips, 9:16. Different accent, transition and animations.", "layout": "tall", "filters": true, "cards": [{"id": "v01", "type": "video", "src": "media/v01.mp4", "poster": "media/v01.jpg", "title": "V01 Drop it in", "note": "violet · Push vertical", "tags": ["drop"], "accent": "#a468ff"}, {"id": "v02", "type": "video", "src": "media/v02.mp4", "poster": "media/v02.jpg", "title": "V02 Ranked. Best first.", "note": "vert · Zoom through", "tags": ["drop", "ranking"], "accent": "#46f08a"}, {"id": "v03", "type": "video", "src": "media/v03.mp4", "poster": "media/v03.jpg", "title": "V03 Run the show", "note": "orange · Whip", "tags": ["ranking"], "accent": "#ff9b3d"}, {"id": "v04", "type": "video", "src": "media/v04.mp4", "poster": "media/v04.jpg", "title": "V04 Every screen, one look", "note": "cyan · Focus pull", "tags": [], "accent": "#4ad7ff"}, {"id": "v05", "type": "video", "src": "media/v05.mp4", "poster": "media/v05.jpg", "title": "V05 One page, all of it", "note": "rose · Push vertical", "tags": ["ranking"], "accent": "#ff7ab8"}, {"id": "v06", "type": "video", "src": "media/v06.mp4", "poster": "media/v06.jpg", "title": "V06 Room for one more", "note": "violet · Focus pull", "tags": ["drop", "ranking"], "accent": "#a468ff"}, {"id": "v07", "type": "video", "src": "media/v07.mp4", "poster": "media/v07.jpg", "title": "V07 All in one place", "note": "vert · Whip", "tags": ["drop"], "accent": "#46f08a"}, {"id": "v08", "type": "video", "src": "media/v08.mp4", "poster": "media/v08.jpg", "title": "V08 Swap the card", "note": "orange · Zoom through", "tags": [], "accent": "#ff9b3d"}, {"id": "v09", "type": "video", "src": "media/v09.mp4", "poster": "media/v09.jpg", "title": "V09 Fresh look", "note": "cyan · Zoom through", "tags": ["ranking"], "accent": "#4ad7ff"}, {"id": "v10", "type": "video", "src": "media/v10.mp4", "poster": "media/v10.jpg", "title": "V10 Every screen", "note": "rose · Focus pull", "tags": ["drop"], "accent": "#ff7ab8"}, {"id": "v11", "type": "video", "src": "media/v11.mp4", "poster": "media/v11.jpg", "title": "V11 Ranked. Best first.", "note": "violet · Push vertical", "tags": ["drop", "ranking"], "accent": "#a468ff"}, {"id": "v12", "type": "video", "src": "media/v12.mp4", "poster": "media/v12.jpg", "title": "V12 Choose your side", "note": "orange · Whip", "tags": ["drop", "ranking"], "accent": "#ff9b3d"}]}, {"id": "s2", "title": "Tiktok, medias - Series 2", "sub": "12 vertical clips, 9:16. Every clip has the card drop, and the text keeps moving from shot to shot.", "layout": "tall", "filters": true, "cards": [{"id": "w01", "type": "video", "src": "media/w01.mp4", "poster": "media/w01.jpg", "title": "W01 Ruby, same loader", "note": "violet · Push vertical", "tags": ["drop", "family A"], "accent": "#a468ff"}, {"id": "w02", "type": "video", "src": "media/w02.mp4", "poster": "media/w02.jpg", "title": "W02 One more, one page", "note": "vert · Zoom through", "tags": ["drop", "family B"], "accent": "#46f08a"}, {"id": "w03", "type": "video", "src": "media/w03.mp4", "poster": "media/w03.jpg", "title": "W03 Avada moves in", "note": "vert · Zoom through", "tags": ["drop", "family C"], "accent": "#46f08a"}, {"id": "w04", "type": "video", "src": "media/w04.mp4", "poster": "media/w04.jpg", "title": "W04 One click, one light", "note": "violet · Push vertical", "tags": ["drop", "family D"], "accent": "#a468ff"}, {"id": "w05", "type": "video", "src": "media/w05.mp4", "poster": "media/w05.jpg", "title": "W05 Rob Run, big whip", "note": "orange · Whip", "tags": ["drop", "family A"], "accent": "#ff9b3d"}, {"id": "w06", "type": "video", "src": "media/w06.mp4", "poster": "media/w06.jpg", "title": "W06 Room for more", "note": "vert · Push vertical", "tags": ["drop", "family B"], "accent": "#46f08a"}, {"id": "w07", "type": "video", "src": "media/w07.mp4", "poster": "media/w07.jpg", "title": "W07 Ruby finds a home", "note": "violet · Focus pull", "tags": ["drop", "family C"], "accent": "#a468ff"}, {"id": "w08", "type": "video", "src": "media/w08.mp4", "poster": "media/w08.jpg", "title": "W08 Sign in, light up", "note": "orange · Zoom through", "tags": ["drop", "family D"], "accent": "#ff9b3d"}, {"id": "w09", "type": "video", "src": "media/w09.mp4", "poster": "media/w09.jpg", "title": "W09 Avada, new page", "note": "vert · Focus pull", "tags": ["drop", "family A"], "accent": "#46f08a"}, {"id": "w10", "type": "video", "src": "media/w10.mp4", "poster": "media/w10.jpg", "title": "W10 And another", "note": "violet · Whip", "tags": ["drop", "family B"], "accent": "#a468ff"}, {"id": "w11", "type": "video", "src": "media/w11.mp4", "poster": "media/w11.jpg", "title": "W11 Rob Run travels", "note": "orange · Push vertical", "tags": ["drop", "family C"], "accent": "#ff9b3d"}, {"id": "w12", "type": "video", "src": "media/w12.mp4", "poster": "media/w12.jpg", "title": "W12 Welcome back", "note": "cyan · Whip", "tags": ["drop", "family D"], "accent": "#4ad7ff"}]}]}</script>
 <script>
 (function(){
-  var cur=null;
-  function stop(c){var v=c.querySelector('video');v.pause();c.classList.remove('playing')}
-  document.querySelectorAll('.play').forEach(function(b){
-    b.addEventListener('click',function(){
-      var c=b.closest('.card'),v=b.querySelector('video');
-      if(cur&&cur!==c)stop(cur);
-      if(c.classList.contains('playing')){stop(c);cur=null;return}
-      v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});
-      c.classList.add('playing');cur=c;
+  var S=JSON.parse(document.getElementById('state').textContent);
+  var editing=false,dirty=false,undo=[],redo=[],caps={assets:null,artifact:null,downloads:null};
+  var active={},curPlay=null,burst=null,busy='',dragId=null;
+  var COLORS=[['None',''],['Violet','#a468ff'],['Green','#46f08a'],['Orange','#ff9b3d'],['Cyan','#4ad7ff'],['Rose','#ff7ab8']];
+  var app=document.getElementById('app'),ui=document.getElementById('ui'),pick=document.getElementById('pick');
+
+  function h(tag,attrs,kids){var e=document.createElement(tag);for(var k in (attrs||{})){var v=attrs[k];if(v===false||v==null)continue;if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v)}(kids||[]).forEach(function(c){if(c)e.appendChild(typeof c==='string'?document.createTextNode(c):c)});return e}
+  function uid(){return 'x'+Math.random().toString(36).slice(2,9)}
+  function find(id){for(var i=0;i<S.sections.length;i++){var s=S.sections[i];for(var j=0;j<s.cards.length;j++)if(s.cards[j].id===id)return{sec:s,si:i,ci:j,card:s.cards[j]}}return null}
+
+  /* history */
+  function snap(){undo.push(JSON.stringify(S));if(undo.length>80)undo.shift();redo=[];dirty=true}
+  function change(fn){snap();fn();render()}
+  function typing(fn){if(!burst)snap();fn();clearTimeout(burst);burst=setTimeout(function(){burst=null},900);bar()}
+  function doUndo(){if(!undo.length)return;redo.push(JSON.stringify(S));S=JSON.parse(undo.pop());dirty=true;render()}
+  function doRedo(){if(!redo.length)return;undo.push(JSON.stringify(S));S=JSON.parse(redo.pop());dirty=true;render()}
+
+  /* toast */
+  var toastT=null;
+  function toast(msg,actionLabel,action){var old=document.querySelector('.toast');if(old)old.remove();var t=h('div',{class:'toast',role:'status'},[h('span',{text:msg})]);if(actionLabel)t.appendChild(h('button',{text:actionLabel,onclick:function(){t.remove();action()}}));document.body.appendChild(t);clearTimeout(toastT);toastT=setTimeout(function(){t.remove()},5000)}
+
+  /* render */
+  function render(){
+    document.body.classList.toggle('editing',editing);
+    app.textContent='';
+    var head=h('header',{},[
+      h('h1',{text:S.title,contenteditable:editing?'plaintext-only':false,oninput:function(e){typing(function(){S.title=e.target.textContent})}}),
+      h('p',{class:'intro',text:S.intro,contenteditable:editing?'plaintext-only':false,oninput:function(e){typing(function(){S.intro=e.target.textContent})}}),
+      (S.note||editing)?h('span',{class:'note',text:S.note,contenteditable:editing?'plaintext-only':false,oninput:function(e){typing(function(){S.note=e.target.textContent})}}):null
+    ]);
+    app.appendChild(head);
+    var main=h('main');
+    S.sections.forEach(function(sec,si){main.appendChild(secEl(sec,si))});
+    if(editing)main.appendChild(h('div',{style:'margin-top:40px'},[h('button',{class:'btn',text:'Add a section',onclick:function(){change(function(){S.sections.push({id:uid(),title:'New section',sub:'',layout:'tall',filters:false,cards:[]})})}})]));
+    app.appendChild(main);
+    app.appendChild(h('footer',{text:S.footer||''}));
+    bar();
+  }
+  function secEl(sec,si){
+    var w=h('section',{class:'sec','data-sid':sec.id});
+    w.appendChild(h('div',{class:'viewhead'},[h('h2',{text:sec.title}),sec.sub?h('p',{class:'sub',text:sec.sub}):null]));
+    var layoutSel=h('select',{'aria-label':'Layout',onchange:function(e){change(function(){sec.layout=e.target.value})}},[['tall','Vertical 9:16'],['wide','Wide 16:9'],['square','Square 1:1']].map(function(o){return h('option',{value:o[0],text:o[1],selected:sec.layout===o[0]})}));
+    w.appendChild(h('div',{class:'sechead'},[
+      h('input',{type:'text',value:sec.title,'aria-label':'Section title',placeholder:'Title',oninput:function(e){typing(function(){sec.title=e.target.value})}}),
+      h('input',{type:'text',value:sec.sub||'','aria-label':'Section description',placeholder:'Description',oninput:function(e){typing(function(){sec.sub=e.target.value})}}),
+      layoutSel,
+      h('label',{},[h('input',{type:'checkbox',checked:!!sec.filters,onchange:function(e){change(function(){sec.filters=e.target.checked})}}),'Tag filters']),
+      h('button',{text:'Add files',disabled:!caps.assets,onclick:function(){chooseFiles(sec)}}),
+      h('button',{text:'Up',disabled:si===0,onclick:function(){change(function(){S.sections.splice(si-1,0,S.sections.splice(si,1)[0])})}}),
+      h('button',{text:'Down',disabled:si===S.sections.length-1,onclick:function(){change(function(){S.sections.splice(si+1,0,S.sections.splice(si,1)[0])})}}),
+      h('button',{class:'del',style:'color:var(--danger)',text:'Delete section',onclick:function(){var copy=JSON.stringify(S);change(function(){S.sections.splice(si,1)});toast('Section deleted.','Undo',doUndo)}})
+    ]));
+    if(sec.filters){
+      var tags=[];sec.cards.forEach(function(c){(c.tags||[]).forEach(function(t){if(tags.indexOf(t)<0)tags.push(t)})});
+      if(tags.length){
+        var cur=active[sec.id]||'all';
+        var chips=h('div',{class:'chips',role:'group','aria-label':'Filter '+sec.title},['all'].concat(tags).map(function(t){return h('button',{'aria-pressed':String(cur===t),text:t==='all'?'All':t,onclick:function(){active[sec.id]=t;render()}})}));
+        w.appendChild(chips);
+      }
+    }
+    var grid=h('div',{class:'grid L-'+sec.layout});
+    sec.cards.forEach(function(c){grid.appendChild(cardEl(c,sec))});
+    grid.appendChild(h('button',{class:'addtile',disabled:!caps.assets,text:caps.assets?'Add videos or photos':'Uploads need editor access',onclick:function(){chooseFiles(sec)}}));
+    // drop files / cards
+    grid.addEventListener('dragover',function(e){if(!editing)return;e.preventDefault();if(e.dataTransfer&&e.dataTransfer.types.indexOf('Files')>-1)grid.classList.add('drop')});
+    grid.addEventListener('dragleave',function(){grid.classList.remove('drop')});
+    grid.addEventListener('drop',function(e){
+      if(!editing)return;e.preventDefault();grid.classList.remove('drop');
+      if(e.dataTransfer.files&&e.dataTransfer.files.length){addFiles(sec,Array.prototype.slice.call(e.dataTransfer.files));return}
+      if(dragId&&!e.target.closest('.card')){var f=find(dragId);if(f)change(function(){f.sec.cards.splice(f.ci,1);sec.cards.push(f.card)})}
     });
-  });
-  document.querySelectorAll('.filters button').forEach(function(b){
-    b.addEventListener('click',function(){
-      document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
-      var f=b.dataset.f;
-      document.querySelectorAll('#g1 .card').forEach(function(c){
-        var t=(c.dataset.tags||'').split(' ');c.hidden=!(f==='all'||t.indexOf(f)>-1);
-      });
+    w.appendChild(grid);
+    w.addEventListener('dragover',function(e){if(editing&&dragId){e.preventDefault();w.classList.add('dz')}});
+    w.addEventListener('dragleave',function(e){if(!w.contains(e.relatedTarget))w.classList.remove('dz')});
+    w.addEventListener('drop',function(e){w.classList.remove('dz');if(!editing||!dragId||e.defaultPrevented)return;e.preventDefault();var f=find(dragId);if(f)change(function(){f.sec.cards.splice(f.ci,1);sec.cards.push(f.card)})});
+    return w;
+  }
+  function cardEl(c,sec){
+    var cur=active[sec.id]||'all';
+    var fig=h('figure',{class:'card'+(c.accent?' acc':''),'data-id':c.id,draggable:editing?'true':false,hidden:sec.filters&&cur!=='all'&&(c.tags||[]).indexOf(cur)<0});
+    if(c.accent)fig.style.setProperty('--c',c.accent);
+    var m;
+    if(!c.src)m=h('div',{class:'nomedia',text:'No file yet'});
+    else if(c.type==='image')m=h('img',{src:c.src,alt:c.title||'',loading:'lazy',draggable:'false'});
+    else m=h('video',{muted:true,loop:true,playsinline:true,preload:c.poster?'none':'metadata',poster:c.poster||false,src:c.src});
+    if(c.src&&c.type!=='image'){m.muted=true;m.loop=true}
+    var media=h('button',{class:'media'+(c.type==='image'?' isimg':'')+(c.fit?' fit':''),'aria-label':(c.type==='image'?'Open ':'Play ')+(c.title||'item'),onclick:function(){c.type==='image'?lightbox(c):toggle(fig,m)}},[m,h('span',{class:'ico'})]);
+    fig.appendChild(media);
+    var cap=h('figcaption',{},[h('b',{text:c.title||'Untitled'}),c.note?h('small',{text:c.note}):null,(c.tags&&c.tags.length)?h('div',{class:'tags'},c.tags.map(function(t){return h('span',{class:'t',text:t})})):null]);
+    fig.appendChild(cap);
+    fig.appendChild(h('div',{class:'tools'},[
+      h('button',{text:'Edit',onclick:function(){cardDialog(c.id)}}),
+      h('button',{text:'Earlier','aria-label':'Move earlier',onclick:function(){move(c.id,-1)}}),
+      h('button',{text:'Later','aria-label':'Move later',onclick:function(){move(c.id,1)}}),
+      h('select',{'aria-label':'Move to section',onchange:function(e){var t=S.sections.filter(function(s){return s.id===e.target.value})[0];if(!t)return;change(function(){var f=find(c.id);f.sec.cards.splice(f.ci,1);t.cards.push(f.card)})}},[h('option',{value:'',text:'Move to…'})].concat(S.sections.filter(function(s){return s!==sec}).map(function(s){return h('option',{value:s.id,text:s.title})}))),
+      h('button',{text:'Copy',onclick:function(){change(function(){var f=find(c.id),n=JSON.parse(JSON.stringify(c));n.id=uid();n.title=(c.title||'')+' copy';f.sec.cards.splice(f.ci+1,0,n)})}}),
+      h('button',{class:'del',text:'Delete',onclick:function(){change(function(){var f=find(c.id);f.sec.cards.splice(f.ci,1)});toast('Deleted.','Undo',doUndo)}})
+    ]));
+    fig.addEventListener('dragstart',function(e){if(!editing){e.preventDefault();return}dragId=c.id;fig.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',c.id)}catch(x){}});
+    fig.addEventListener('dragend',function(){dragId=null;document.querySelectorAll('.dragging,.ob,.oa,.dz').forEach(function(n){n.classList.remove('dragging','ob','oa','dz')})});
+    fig.addEventListener('dragover',function(e){if(!(editing&&dragId&&dragId!==c.id))return;e.preventDefault();var r=fig.getBoundingClientRect(),a=(e.clientX-r.left)>r.width/2;fig.classList.toggle('oa',a);fig.classList.toggle('ob',!a)});
+    fig.addEventListener('dragleave',function(){fig.classList.remove('ob','oa')});
+    fig.addEventListener('drop',function(e){
+      if(!editing||!dragId||dragId===c.id)return;e.preventDefault();e.stopPropagation();
+      var r=fig.getBoundingClientRect(),after=(e.clientX-r.left)>r.width/2;
+      var did=dragId;
+      change(function(){var f=find(did);if(!f)return;f.sec.cards.splice(f.ci,1);var t=find(c.id);t.sec.cards.splice(t.ci+(after?1:0),0,f.card)});
     });
+    return fig;
+  }
+  function move(id,d){change(function(){var f=find(id),n=f.ci+d;if(n<0||n>=f.sec.cards.length)return;f.sec.cards.splice(n,0,f.sec.cards.splice(f.ci,1)[0])})}
+  function toggle(fig,v){
+    if(!v||!v.play)return;
+    if(curPlay&&curPlay.fig!==fig){curPlay.v.pause();curPlay.fig.classList.remove('playing')}
+    if(fig.classList.contains('playing')){v.pause();fig.classList.remove('playing');curPlay=null;return}
+    v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});fig.classList.add('playing');curPlay={fig:fig,v:v};
+  }
+  function lightbox(c){var ov=h('div',{class:'ov lb',role:'dialog','aria-label':c.title||'Photo',onclick:function(){ov.remove()}},[h('img',{src:c.src,alt:c.title||''})]);document.body.appendChild(ov)}
+
+  /* uploads */
+  function chooseFiles(sec){pick.value='';pick.onchange=function(){addFiles(sec,Array.prototype.slice.call(pick.files))};pick.click()}
+  function kindOf(f){return f.type.indexOf('video')===0?'video':f.type.indexOf('image')===0?'image':null}
+  function setBusy(m){busy=m;bar()}
+  async function upload(f){if(!caps.assets)throw new Error('Uploads need editor access.');var a=await caps.assets.upload(f);return a.url}
+  async function addFiles(sec,files){
+    for(var i=0;i<files.length;i++){
+      var f=files[i],k=kindOf(f);
+      if(!k){toast(f.name+' is not a video or photo.');continue}
+      if(f.size>32*1048576){toast(f.name+' is over 32 MB. Compress it first.');continue}
+      try{
+        setBusy('Uploading '+f.name+' ('+(i+1)+'/'+files.length+')');
+        var url=await upload(f),poster='';
+        if(k==='video'){setBusy('Making a cover for '+f.name);poster=await makePoster(f)}
+        (function(url,poster,k,f){change(function(){sec.cards.push({id:uid(),type:k,src:url,poster:poster,title:f.name.replace(/\.[^.]+$/,''),note:'',tags:[],accent:''})})})(url,poster,k,f);
+      }catch(e){toast('Could not upload '+f.name+': '+((e&&e.message)||'error'))}
+    }
+    setBusy('');
+  }
+  function frameBlob(v){var c=document.createElement('canvas'),s=Math.min(1,720/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*s);c.height=Math.round(v.videoHeight*s);c.getContext('2d').drawImage(v,0,0,c.width,c.height);return new Promise(function(r){c.toBlob(r,'image/jpeg',.82)})}
+  function makePoster(file){
+    return new Promise(function(res){
+      var u=URL.createObjectURL(file),v=document.createElement('video'),done=false;
+      function fin(url){if(done)return;done=true;URL.revokeObjectURL(u);res(url||'')}
+      v.muted=true;v.preload='auto';v.src=u;
+      v.onloadedmetadata=function(){v.currentTime=Math.min(1,(v.duration||2)/2)};
+      v.onseeked=async function(){try{var b=await frameBlob(v);fin(b?await upload(b):'')}catch(e){fin('')}};
+      v.onerror=function(){fin('')};setTimeout(function(){fin('')},20000);
+    });
+  }
+
+  /* card dialog */
+  function cardDialog(id){
+    var f=find(id);if(!f)return;var c=f.card;
+    var ov=h('div',{class:'ov',role:'dialog','aria-label':'Edit item'});
+    function close(){ov.remove();render()}
+    var title=h('input',{type:'text',value:c.title||'',oninput:function(e){typing(function(){c.title=e.target.value})}});
+    var note=h('textarea',{rows:'2',text:c.note||'',oninput:function(e){typing(function(){c.note=e.target.value})}});
+    var tags=h('input',{type:'text',value:(c.tags||[]).join(', '),placeholder:'drop, ranking',oninput:function(e){typing(function(){c.tags=e.target.value.split(',').map(function(s){return s.trim()}).filter(Boolean)})}});
+    var sw=h('div',{class:'row'},COLORS.map(function(o){var b=h('button',{class:'sw',type:'button','aria-label':o[0],title:o[0],'aria-pressed':String((c.accent||'')===o[1]),style:'background:'+(o[1]||'transparent')+';border-color:'+(o[1]?'transparent':'var(--line)'),onclick:function(){change0(function(){c.accent=o[1]});sw.querySelectorAll('.sw').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true')}});return b}));
+    function change0(fn){snap();fn()}
+    var pv=h('div',{class:'pv'});
+    function drawPrev(){pv.textContent='';if(!c.src)return;if(c.type==='image')pv.appendChild(h('img',{src:c.src,alt:''}));else{var v=h('video',{src:c.src,poster:c.poster||false,controls:true,muted:true,playsinline:true,preload:'metadata'});pv.appendChild(v);pv._v=v}}
+    drawPrev();
+    var msg=h('small',{style:'color:var(--mute)'});
+    function filePicker(label,cb){return h('button',{class:'btn',type:'button',disabled:!caps.assets,text:label,onclick:function(){pick.value='';pick.onchange=async function(){var fl=pick.files[0];if(!fl)return;if(fl.size>32*1048576){msg.textContent='Over 32 MB.';return}msg.textContent='Uploading…';try{await cb(fl);msg.textContent='Done.'}catch(e){msg.textContent='Failed: '+((e&&e.message)||'error')}};pick.click()}})}
+    var replace=filePicker('Replace file',async function(fl){var k=kindOf(fl);if(!k)throw new Error('Not a video or photo');var url=await upload(fl),poster='';if(k==='video')poster=await makePoster(fl);snap();c.type=k;c.src=url;c.poster=poster;drawPrev()});
+    var posterUp=filePicker('Upload cover',async function(fl){if(kindOf(fl)!=='image')throw new Error('Pick an image');var url=await upload(fl);snap();c.poster=url;drawPrev()});
+    var grab=h('button',{class:'btn',type:'button',disabled:!caps.assets||c.type==='image',text:'Use current frame as cover',onclick:async function(){var v=pv._v;if(!v||!v.videoWidth){msg.textContent='Play or scrub the video first.';return}msg.textContent='Saving cover…';try{var b=await frameBlob(v);var url=await upload(b);snap();c.poster=url;msg.textContent='Cover saved.'}catch(e){msg.textContent='Failed: '+((e&&e.message)||'error (the video may block frame capture)')}}});
+    var dlg=h('div',{class:'dlg'},[
+      h('h3',{text:'Edit item'}),
+      h('div',{class:'prev'},[pv,h('div',{class:'row',style:'flex:1'},[replace,c.type==='image'?null:posterUp,grab,msg])]),
+      h('label',{style:'flex-direction:row;display:flex;gap:8px;align-items:center'},[h('input',{type:'checkbox',checked:!!c.fit,onchange:function(e){snap();c.fit=e.target.checked}}),'Show the whole frame (no crop)']),
+      h('label',{},['Title',title]),h('label',{},['Note',note]),h('label',{},['Tags, separated by commas',tags]),
+      h('div',{},[h('div',{style:'font-size:13px;color:var(--mute);margin-bottom:6px',text:'Accent'}),sw]),
+      h('div',{class:'row',style:'justify-content:flex-end'},[h('button',{class:'btn',text:'Done',onclick:close})])
+    ]);
+    ov.appendChild(dlg);ov.addEventListener('click',function(e){if(e.target===ov)close()});
+    document.body.appendChild(ov);title.focus();
+  }
+
+  /* toolbar */
+  function bar(){
+    var old=document.getElementById('bar');if(old)old.remove();
+    if(!caps.assets&&!caps.artifact)return;
+    var kids=[];
+    kids.push(h('button',{text:editing?'Stop editing':'Edit page',onclick:function(){editing=!editing;render()}}));
+    if(editing){
+      kids.push(h('button',{text:'Undo',disabled:!undo.length,onclick:doUndo}));
+      kids.push(h('button',{text:'Redo',disabled:!redo.length,onclick:doRedo}));
+      if(caps.downloads)kids.push(h('button',{text:'Backup',onclick:backup}));
+      kids.push(h('span',{class:'st',text:busy||(dirty?'Unsaved changes':'Saved')}));
+      if(caps.artifact)kids.push(h('button',{class:'primary',text:'Save page',disabled:!dirty||!!busy,onclick:save}));
+    }
+    ui.appendChild(h('div',{class:'bar',id:'bar',role:'toolbar','aria-label':'Page editor'},kids));
+  }
+  function backup(){caps.downloads.save({filename:'showcase-backup.json',data:JSON.stringify(S,null,2)}).catch(function(){toast('Backup was not saved.')})}
+  function buildDoc(){
+    var root=document.documentElement.cloneNode(true);
+    root.querySelector('#app').textContent='';root.querySelector('#ui').textContent='';
+    root.querySelectorAll('.ov,.toast').forEach(function(n){n.remove()});
+    var body=root.querySelector('body');body.className='';
+    root.querySelector('#state').textContent=JSON.stringify(S).replace(/</g,'\\u003c');
+    return '<!DOCTYPE html>\n'+root.outerHTML;
+  }
+  async function save(){
+    if(!caps.artifact)return;setBusy('Saving…');
+    try{await caps.artifact.publish(buildDoc());dirty=false;setBusy('')}
+    catch(e){setBusy('');var code=e&&e.code;toast(code==='conflict'?'The page changed elsewhere. Reloading.':code==='not_writer'||code==='not_granted'?'You can only view this page.':'Save failed: '+((e&&e.message)||code||'error'))}
+  }
+  document.addEventListener('keydown',function(e){
+    if(!editing)return;var t=e.target;if(t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable))return;
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?doRedo():doUndo()}
   });
+
+  render();
+  if(window.claude&&window.claude.use){
+    Promise.all([window.claude.use('assets').catch(function(){return null}),window.claude.use('artifact').catch(function(){return null}),window.claude.use('downloads').catch(function(){return null})]).then(function(r){caps.assets=r[0];caps.artifact=r[1];caps.downloads=r[2];bar();if(editing)render()});
+  }
 })();
 </script>
 </body>
