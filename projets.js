@@ -30,7 +30,7 @@ window.PROJETS = [
   {
     "id": "ui-imgui",
     "section": "projets",
-    "nom": "Arcane Cheat",
+    "nom": "Arcane Cheats",
     "theme": "Design d'interface",
     "etat": "encours",
     "description": "Loader signé avec CDN chiffré. Marvel Rivals , Rob Run et Arcane / Hogwarts Legacy.",
