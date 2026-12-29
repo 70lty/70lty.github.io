@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arcane showcase</title>
 <meta name="robots" content="noindex">
+<meta name="claude:search" content="A video and photo gallery for motion-design showcase clips of UI concept screens, with a built-in editor. The owner can switch on edit mode to add, remove, reorder and rename videos and photos, change accents and sections, then save the page. Dark page, filterable sections. Also called a portfolio reel or media board.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -84,7 +85,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 20px 56px;color:var(--mute);font
 .dlg{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;width:min(560px,100%);max-height:calc(100% - 8px);overflow:auto;display:grid;gap:12px}
 .dlg h3{margin:0;font:700 18px var(--display)}
 .dlg label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
-.dlg input[type=text],.dlg textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--text);width:100%}
+.dlg input[type=text],.dlg input[type=password],.dlg textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--text);width:100%}
 .dlg .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .sw{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
 .sw[aria-pressed=true]{border-color:#fff}
@@ -182,8 +183,8 @@ footer{max-width:1200px;margin:0 auto;padding:0 20px 56px;color:var(--mute);font
     if(c.accent)fig.style.setProperty('--c',c.accent);
     var m;
     if(!c.src)m=h('div',{class:'nomedia',text:'No file yet'});
-    else if(c.type==='image')m=h('img',{src:c.src,alt:c.title||'',loading:'lazy',draggable:'false'});
-    else m=h('video',{muted:true,loop:true,playsinline:true,preload:c.poster?'none':'metadata',poster:c.poster||false,src:c.src});
+    else if(c.type==='image')m=h('img',{src:R(c.src),alt:c.title||'',loading:'lazy',draggable:'false'});
+    else m=h('video',{muted:true,loop:true,playsinline:true,preload:c.poster?'none':'metadata',poster:c.poster?R(c.poster):false,src:R(c.src)});
     if(c.src&&c.type!=='image'){m.muted=true;m.loop=true}
     var media=h('button',{class:'media'+(c.type==='image'?' isimg':'')+(c.fit?' fit':''),'aria-label':(c.type==='image'?'Open ':'Play ')+(c.title||'item'),onclick:function(){c.type==='image'?lightbox(c):toggle(fig,m)}},[m,h('span',{class:'ico'})]);
     fig.appendChild(media);
@@ -216,7 +217,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 20px 56px;color:var(--mute);font
     if(fig.classList.contains('playing')){v.pause();fig.classList.remove('playing');curPlay=null;return}
     v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});fig.classList.add('playing');curPlay={fig:fig,v:v};
   }
-  function lightbox(c){var ov=h('div',{class:'ov lb',role:'dialog','aria-label':c.title||'Photo',onclick:function(){ov.remove()}},[h('img',{src:c.src,alt:c.title||''})]);document.body.appendChild(ov)}
+  function lightbox(c){var ov=h('div',{class:'ov lb',role:'dialog','aria-label':c.title||'Photo',onclick:function(){ov.remove()}},[h('img',{src:R(c.src),alt:c.title||''})]);document.body.appendChild(ov)}
 
   /* uploads */
   function chooseFiles(sec){pick.value='';pick.onchange=function(){addFiles(sec,Array.prototype.slice.call(pick.files))};pick.click()}
@@ -260,7 +261,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 20px 56px;color:var(--mute);font
     var sw=h('div',{class:'row'},COLORS.map(function(o){var b=h('button',{class:'sw',type:'button','aria-label':o[0],title:o[0],'aria-pressed':String((c.accent||'')===o[1]),style:'background:'+(o[1]||'transparent')+';border-color:'+(o[1]?'transparent':'var(--line)'),onclick:function(){change0(function(){c.accent=o[1]});sw.querySelectorAll('.sw').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true')}});return b}));
     function change0(fn){snap();fn()}
     var pv=h('div',{class:'pv'});
-    function drawPrev(){pv.textContent='';if(!c.src)return;if(c.type==='image')pv.appendChild(h('img',{src:c.src,alt:''}));else{var v=h('video',{src:c.src,poster:c.poster||false,controls:true,muted:true,playsinline:true,preload:'metadata'});pv.appendChild(v);pv._v=v}}
+    function drawPrev(){pv.textContent='';if(!c.src)return;if(c.type==='image')pv.appendChild(h('img',{src:R(c.src),alt:''}));else{var v=h('video',{src:R(c.src),poster:c.poster?R(c.poster):false,controls:true,muted:true,playsinline:true,preload:'metadata'});pv.appendChild(v);pv._v=v}}
     drawPrev();
     var msg=h('small',{style:'color:var(--mute)'});
     function filePicker(label,cb){return h('button',{class:'btn',type:'button',disabled:!caps.assets,text:label,onclick:function(){pick.value='';pick.onchange=async function(){var fl=pick.files[0];if(!fl)return;if(fl.size>32*1048576){msg.textContent='Over 32 MB.';return}msg.textContent='Uploading…';try{await cb(fl);msg.textContent='Done.'}catch(e){msg.textContent='Failed: '+((e&&e.message)||'error')}};pick.click()}})}
@@ -282,14 +283,15 @@ footer{max-width:1200px;margin:0 auto;padding:0 20px 56px;color:var(--mute);font
   /* toolbar */
   function bar(){
     var old=document.getElementById('bar');if(old)old.remove();
-    if(!caps.assets&&!caps.artifact)return;
+    if(!caps.assets&&!caps.artifact&&!(gh.mode&&(gh.token||location.hash==='#edit')))return;
     var kids=[];
-    kids.push(h('button',{text:editing?'Stop editing':'Edit page',onclick:function(){editing=!editing;render()}}));
+    kids.push(h('button',{text:editing?'Stop editing':'Edit page',onclick:function(){if(gh.mode&&!gh.token){ghDialog();return}editing=!editing;render()}}));
     if(editing){
       kids.push(h('button',{text:'Undo',disabled:!undo.length,onclick:doUndo}));
       kids.push(h('button',{text:'Redo',disabled:!redo.length,onclick:doRedo}));
       if(caps.downloads)kids.push(h('button',{text:'Backup',onclick:backup}));
       kids.push(h('span',{class:'st',text:busy||(dirty?'Unsaved changes':'Saved')}));
+      if(gh.mode&&gh.token)kids.push(h('button',{text:'Disconnect',onclick:ghOut}));
       if(caps.artifact)kids.push(h('button',{class:'primary',text:'Save page',disabled:!dirty||!!busy,onclick:save}));
     }
     ui.appendChild(h('div',{class:'bar',id:'bar',role:'toolbar','aria-label':'Page editor'},kids));
@@ -313,7 +315,55 @@ footer{max-width:1200px;margin:0 auto;padding:0 20px 56px;color:var(--mute);font
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?doRedo():doUndo()}
   });
 
+  /* GitHub mode: only on the static copy, where there is no Claude runtime. The token stays in this browser. */
+  var gh={mode:!(window.claude&&window.claude.use),token:null,repo:'70lty/70lty.github.io',dir:'showcase',branch:'main'};
+  var local={};
+  function R(u){return local[u]||u}
+  try{gh.token=localStorage.getItem('gh_tok')||null}catch(e){}
+  function ghApi(path,opt){
+    opt=opt||{};opt.headers=Object.assign({'Authorization':'Bearer '+gh.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},opt.headers||{});
+    return fetch('https://api.github.com/repos/'+gh.repo+path,opt).then(function(r){return r.json().catch(function(){return {}}).then(function(j){
+      if(!r.ok){var e=new Error(r.status===401?'Token refused. Check that it is correct and has not expired.':(r.status===403||r.status===404)?'No access. The token needs Contents: read and write on this repository.':(j.message||('GitHub error '+r.status)));e.code=r.status;throw e}
+      return j})});
+  }
+  function b64(blob){return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){res(String(fr.result).split(',')[1])};fr.onerror=function(){rej(new Error('Could not read the file'))};fr.readAsDataURL(blob)})}
+  function ghCaps(){
+    caps.assets={upload:async function(f){
+      var ext=((f.name||'').match(/\.[A-Za-z0-9]+$/)||[''])[0]||(f.type==='image/jpeg'?'.jpg':f.type==='image/png'?'.png':f.type==='video/mp4'?'.mp4':'');
+      var base=(f.name||'cover').replace(/\.[^.]+$/,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'file';
+      var name='u'+Date.now().toString(36)+'-'+base+ext;
+      await ghApi('/contents/'+gh.dir+'/media/'+name,{method:'PUT',body:JSON.stringify({message:'Showcase: add '+name,content:await b64(f),branch:gh.branch})});
+      var url='media/'+name;try{local[url]=URL.createObjectURL(f)}catch(e){}
+      return {url:url}}};
+    caps.artifact={publish:async function(html){
+      var path='/contents/'+gh.dir+'/index.html';var cur=await ghApi(path+'?ref='+gh.branch);
+      await ghApi(path,{method:'PUT',body:JSON.stringify({message:'Showcase: update page',content:btoa(unescape(encodeURIComponent(html))),sha:cur.sha,branch:gh.branch})});
+      toast('Saved to GitHub. The public page updates in about a minute.')}};
+    caps.downloads={save:async function(o){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.data],{type:'application/json'}));a.download=o.filename;a.click()}};
+  }
+  function ghOut(){try{localStorage.removeItem('gh_tok')}catch(e){}gh.token=null;caps.assets=caps.artifact=caps.downloads=null;editing=false;render()}
+  function ghDialog(){
+    var ov=h('div',{class:'ov',role:'dialog','aria-label':'Connect GitHub'});
+    var inp=h('input',{type:'password',autocomplete:'off',placeholder:'github_pat_...','aria-label':'GitHub token'});
+    var msg=h('small',{style:'color:var(--mute)'});
+    var go=h('button',{class:'btn',text:'Connect',onclick:async function(){
+      var v=inp.value.trim();if(!v){msg.textContent='Paste the token first.';return}
+      gh.token=v;msg.textContent='Checking...';
+      try{var r=await ghApi('');if(!(r.permissions&&r.permissions.push))throw new Error('This token cannot write to the repository.');
+        try{localStorage.setItem('gh_tok',v)}catch(e){}
+        ghCaps();editing=true;ov.remove();render()}
+      catch(e){gh.token=null;msg.textContent=e.message}}});
+    ov.appendChild(h('div',{class:'dlg'},[h('h3',{text:'Connect GitHub'}),
+      h('p',{style:'margin:0;color:var(--mute);font-size:14px',text:'Paste a fine-grained token limited to the 70lty.github.io repository, with Contents set to read and write. It stays in this browser only. You can create one at github.com/settings/personal-access-tokens/new.'}),
+      h('label',{},['Token',inp]),msg,
+      h('div',{class:'row',style:'justify-content:flex-end'},[h('button',{class:'btn',text:'Cancel',onclick:function(){ov.remove()}}),go])]));
+    ov.addEventListener('click',function(e){if(e.target===ov)ov.remove()});
+    document.body.appendChild(ov);inp.focus();
+  }
+  window.addEventListener('hashchange',function(){bar()});
+
   render();
+  if(gh.mode){if(gh.token)ghCaps();bar()}
   if(window.claude&&window.claude.use){
     Promise.all([window.claude.use('assets').catch(function(){return null}),window.claude.use('artifact').catch(function(){return null}),window.claude.use('downloads').catch(function(){return null})]).then(function(r){caps.assets=r[0];caps.artifact=r[1];caps.downloads=r[2];bar();if(editing)render()});
   }
